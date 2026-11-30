@@ -42,6 +42,18 @@ final class CdekClient implements CdekOrderApi
         return array_values(array_filter($rates, 'is_array'));
     }
 
+    /** @param array<mixed> $payload @return array<mixed> */
+    public function calculateTariff(array $payload): array
+    {
+        $body = $this->authorizedRequest('POST', '/v2/calculator/tariff', ['json' => $payload]);
+        $total = $body['total_sum'] ?? null;
+        if (!is_numeric($total) || !is_finite((float) $total) || (float) $total < 0
+            || ($body['currency'] ?? '') !== 'RUB') {
+            throw ProviderException::fromResponse('CDEK returned an invalid full price', 502, []);
+        }
+        return $body;
+    }
+
     /** @param array<mixed> $query
      *  @return list<array<mixed>>
      */

@@ -19,6 +19,7 @@ final class DeliveryRuntime
                 'product_id' => (int) ($item['product_id'] ?? 0),
                 'variation_id' => (int) ($item['variation_id'] ?? 0),
                 'quantity' => (int) ($item['quantity'] ?? 0),
+                'line_total' => (float) ($item['line_total'] ?? 0),
             ];
         }
         $destination = is_array($package['destination'] ?? null) ? $package['destination'] : [];

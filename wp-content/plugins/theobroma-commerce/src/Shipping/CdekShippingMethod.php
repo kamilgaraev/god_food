@@ -43,6 +43,8 @@ final class CdekShippingMethod extends \WC_Shipping_Method
             'id' => $this->get_rate_id((string) $quote['kind']),
             'label' => sanitize_text_field(FreeShippingPolicy::customerLabel((string) $quote['label'], $cartAmount)),
             'cost' => FreeShippingPolicy::customerCost((float) $quote['cost'], $cartAmount),
+            // CDEK total_sum already includes carrier VAT.
+            'taxes' => false,
             'meta_data' => (array) $quote['meta_data'],
             'package' => $package,
         ]);

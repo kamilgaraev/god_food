@@ -31,6 +31,14 @@ namespace Theobroma\Commerce\Tests {
 
     final class DeliveryRuntimeTest extends TestCase
     {
+        public function testDiscountChangesInvalidateConfirmedDeliveryPrice(): void
+        {
+            $package = ['contents' => [['product_id' => 29, 'quantity' => 2, 'line_total' => 3470]], 'destination' => ['city' => 'Москва']];
+            $before = DeliveryRuntime::fingerprint($package);
+            $package['contents'][0]['line_total'] = 3000;
+            $this->assertSame(false, $before === DeliveryRuntime::fingerprint($package));
+        }
+
         public function testLoadsWooCartInsideRestRequestsBeforeReadingContents(): void
         {
             $item = ['product_id' => 29, 'quantity' => 1];

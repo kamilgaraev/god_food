@@ -13,6 +13,7 @@ final class DeliveryFingerprint
             'product_id' => (int) ($item['product_id'] ?? 0),
             'variation_id' => (int) ($item['variation_id'] ?? 0),
             'quantity' => max(0, (int) ($item['quantity'] ?? 0)),
+            'line_total' => number_format((float) ($item['line_total'] ?? 0), 2, '.', ''),
         ], $items);
         usort($lines, static fn (array $left, array $right): int => [$left['product_id'], $left['variation_id']] <=> [$right['product_id'], $right['variation_id']]);
 

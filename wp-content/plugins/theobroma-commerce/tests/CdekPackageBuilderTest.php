@@ -15,11 +15,12 @@ final class CdekPackageBuilderTest extends TestCase
         $payload = $builder->build(
             ['postal_code' => '420111', 'city' => 'Казань', 'address' => 'Баумана, 1'],
             [
-                ['quantity' => 2, 'weight_kg' => 0.2, 'length_cm' => 20, 'width_cm' => 10, 'height_cm' => 2],
-                ['quantity' => 1, 'weight_kg' => 0.1, 'length_cm' => 15, 'width_cm' => 8, 'height_cm' => 3],
+                ['quantity' => 2, 'unit_price' => 1000.0, 'weight_kg' => 0.2, 'length_cm' => 20, 'width_cm' => 10, 'height_cm' => 2],
+                ['quantity' => 1, 'unit_price' => 1470.0, 'weight_kg' => 0.1, 'length_cm' => 15, 'width_cm' => 8, 'height_cm' => 3],
             ]
         );
 
+        $this->assertSame([['code' => 'INSURANCE', 'parameter' => '3470.00']], $payload['services']);
         $this->assertSame(44, $payload['from_location']['code']);
         $this->assertSame(500, $payload['packages'][0]['weight']);
         $this->assertSame(20, $payload['packages'][0]['length']);

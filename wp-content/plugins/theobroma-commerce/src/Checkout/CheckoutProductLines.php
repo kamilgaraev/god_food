@@ -64,6 +64,9 @@ final class CheckoutProductLines
             }
             $result[] = [
                 'quantity' => max(1, (int) ($item['quantity'] ?? 1)),
+                'unit_price' => array_key_exists('line_total', $item)
+                    ? (float) $item['line_total'] / max(1, (int) ($item['quantity'] ?? 1))
+                    : (method_exists($product, 'get_price') ? (float) $product->get_price() : 0.0),
                 'weight_kg' => $weight,
                 'length_cm' => $length > 0 ? $length : 10.0,
                 'width_cm' => $width > 0 ? $width : 10.0,

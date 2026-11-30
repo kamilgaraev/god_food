@@ -17,6 +17,7 @@ final class CdekPackageBuilder
      */
     public function build(array $destination, array $lines): array
     {
+        $declaredValue = 0.0;
         $weight = 0;
         $length = 0;
         $width = 0;
@@ -24,6 +25,7 @@ final class CdekPackageBuilder
 
         foreach ($lines as $line) {
             $quantity = max(1, (int) ($line['quantity'] ?? 1));
+            $declaredValue += max(0.0, (float) ($line['unit_price'] ?? 0)) * $quantity;
             $lineWeight = (float) ($line['weight_kg'] ?? 0);
             if ($lineWeight <= 0) {
                 throw new \InvalidArgumentException('Every shippable product must have a positive weight');
@@ -50,6 +52,7 @@ final class CdekPackageBuilder
 
         $payload = [
             'type' => 1,
+            'services' => [['code' => 'INSURANCE', 'parameter' => number_format($declaredValue, 2, '.', '')]],
             'from_location' => ['code' => $this->senderCityCode],
             'to_location' => $to,
             'packages' => [[

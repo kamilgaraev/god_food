@@ -76,12 +76,14 @@ final class CdekCheckoutService
         if (!is_array($rate)) {
             throw new \RuntimeException('CDEK delivery is unavailable for this destination');
         }
+        $packagePayload['tariff_code'] = (int) $rate['tariff_code'];
+        $fullPrice = $this->client->calculateTariff($packagePayload);
         $minimum = max(0, (int) ($rate['period_min'] ?? 0));
         $maximum = max($minimum, (int) ($rate['period_max'] ?? $minimum));
         $period = $maximum > 0 ? sprintf(', %d–%d дн.', $minimum, $maximum) : '';
         $label = ($kind === 'pickup' ? 'СДЭК — пункт выдачи' : 'СДЭК — курьер') . $period;
 
-        return new DeliveryQuote('cdek', $kind, (float) $rate['delivery_sum'], $label, [
+        return new DeliveryQuote('cdek', $kind, (float) $fullPrice['total_sum'], $label, [
             'tariff_code' => (int) ($rate['tariff_code'] ?? 0),
             'delivery_kind' => $kind,
             'shipment_point' => $shipmentPoint,

@@ -17,6 +17,9 @@ final class CheckoutProductLinesTest extends TestCase
         $this->assertSame([['quantity' => 2, 'sku' => 100500]], $lines->ozon($contents));
         $this->assertSame(0.1, $lines->cdek($contents)[0]['weight_kg']);
         $this->assertSame(12.0, $lines->cdek($contents)[0]['length_cm']);
+        $this->assertSame(7.99, $lines->cdek($contents)[0]['unit_price']);
+        $contents[0]['line_total'] = 10.0;
+        $this->assertSame(5.0, $lines->cdek($contents)[0]['unit_price']);
     }
 
     public function testRejectsZeroOzonSku(): void
