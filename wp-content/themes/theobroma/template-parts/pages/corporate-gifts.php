@@ -2,11 +2,11 @@
 $asset_base = get_template_directory_uri() . '/assets/images/corporate/';
 $catalog_url = esc_url(theobroma_content('corporate_catalog_url'), array('http', 'https'));
 $gifts = array(
-    array('name' => 'Знакомство', 'image' => 'discovery', 'description' => '3 батончика по 30 г разного процента + мини-открытка. Крафт-конверт с лентой.', 'price' => '750'),
-    array('name' => 'Для неё', 'image' => 'for-her', 'description' => '3 шоколада: молочный 100 г, горький 70% 100 г, горький с корицей 65% 100 г + открытка. Коробка с ложементом.', 'price' => '2 500'),
-    array('name' => 'Горький', 'image' => 'bitter', 'description' => 'Шоколад 70%, 80%, 90% и 99% по 100 г + карточка дегустации с описанием вкуса. Коробка с ложементом.', 'price' => '3 290'),
-    array('name' => 'Для него', 'image' => 'for-him', 'description' => 'Два шоколада: 70% и 80% (100/200 г).', 'price' => '1 500'),
-    array('name' => 'Премиум', 'image' => 'premium', 'description' => 'Набор в коробке, собранной под ваш запрос. Состав по согласованию. Коробка с тиснением логотипа.', 'price' => '5 000'),
+    array('name' => 'Знакомство', 'image' => 'discovery', 'description' => '3 батончика по 30 г разного процента + мини-открытка. Крафт-конверт с лентой.', 'detail' => 'Маленький конверт с большой любовью к получателю. Внутри - три батончика с разным содержанием какао: можно попробовать, сравнить и выбрать своего фаворита. Лента и мини-открытка превращают сладкое знакомство в тёплый знак внимания.'),
+    array('name' => 'Для неё', 'image' => 'for-her', 'description' => '3 шоколада: молочный 100 г, горький 70% 100 г, горький с корицей 65% 100 г + открытка. Коробка с ложементом.', 'detail' => 'Нежность молочного шоколада, насыщенный вкус горького и аромат корицы — три удовольствия в одной коробке. А внутри - открытка, на которой найдётся место для самых тёплых слов.'),
+    array('name' => 'Горький', 'image' => 'bitter', 'description' => 'Шоколад 70%, 80%, с корицей и с кардамоном по 100 г + карточка дегустации с описанием вкуса. Коробка с ложементом.', 'detail' => 'Для тех, кто любит шоколад с характером. Четыре варианта: 70%, 80%, с корицей, с кардамоном - чтобы устроить собственную дегустацию. Карточка с описанием вкусов поможет распробовать каждую грань и найти свою любимую.'),
+    array('name' => 'Для него', 'image' => 'for-him', 'description' => 'Два шоколада: 70% и 80% (100/200 г).', 'detail' => 'Два оттенка настоящего удовольствия — горький шоколад 70% и 80%. Подарок для неспешного вечера, крепкого кофе и тех самых нескольких минут, в которые хочется отвлечься от суеты.'),
+    array('name' => 'Премиум', 'image' => 'premium', 'description' => 'Набор в коробке, собранной под ваш запрос. Состав по согласованию. Коробка с тиснением логотипа.', 'detail' => 'Подарок, который начинается с вашей идеи. Подберём наполнение под повод и пожелания, а коробку украсим тиснением вашего логотипа. Внутри - нежнейший натуральный шоколад, а снаружи - внимание к каждой детали.'),
 );
 $details = array(
     array('Открытка и вкладка', 'Ваш текст и логотип на вкладыше внутри коробки.', 'Можете прислать нам пример или мы предложим свой вариант.'),
@@ -67,9 +67,9 @@ $site_reviews = get_posts(array('post_type' => 'theobroma_review', 'post_status'
         <h2 id="cg-solutions-title">Готовые <em>решения</em></h2>
         <div class="cg-gift-grid">
             <?php foreach ($gifts as $index => $gift) : ?>
-                <article class="cg-gift" data-cg-gift>
+                <article class="cg-gift" data-cg-gift data-cg-description="<?php echo esc_attr($gift['detail']); ?>">
                     <a class="cg-gift-image" href="#corporate-request" data-cg-open="<?php echo esc_attr((string) $index); ?>" aria-label="Подробнее о наборе «<?php echo esc_attr($gift['name']); ?>»"><img src="<?php echo esc_url($asset_base . $gift['image'] . '-original.png'); ?>" alt="Подарочный набор «<?php echo esc_attr($gift['name']); ?>»" width="720" height="430" loading="lazy" decoding="async"></a>
-                    <div class="cg-gift-copy"><h3>«<?php echo esc_html($gift['name']); ?>»</h3><p><?php echo esc_html($gift['description']); ?></p><span class="cg-price">от <?php echo esc_html($gift['price']); ?> руб.</span><a class="button" href="#corporate-request" data-cg-open="<?php echo esc_attr((string) $index); ?>">Смотреть<span class="screen-reader-text"> набор «<?php echo esc_html($gift['name']); ?>»</span></a></div>
+                    <div class="cg-gift-copy"><h3>«<?php echo esc_html($gift['name']); ?>»</h3><p><?php echo esc_html($gift['description']); ?></p><a class="button" href="#corporate-request" data-cg-open="<?php echo esc_attr((string) $index); ?>">Смотреть<span class="screen-reader-text"> набор «<?php echo esc_html($gift['name']); ?>»</span></a></div>
                 </article>
             <?php endforeach; ?>
         </div>
@@ -124,5 +124,5 @@ $site_reviews = get_posts(array('post_type' => 'theobroma_review', 'post_status'
             </form>
         </div>
     </div></section>
-    <dialog class="cg-dialog" aria-labelledby="cg-dialog-title"><div class="cg-dialog-content"><header><h2 id="cg-dialog-title"></h2><button class="cg-dialog-close" type="button" aria-label="Закрыть просмотр набора" autofocus>×</button></header><img class="cg-dialog-image" alt="" width="850" height="500"><div class="cg-dialog-bottom"><p class="cg-dialog-description"></p><span class="cg-price"></span><button type="button" class="button" data-cg-order>Заказать</button></div></div></dialog>
+    <dialog class="cg-dialog" aria-labelledby="cg-dialog-title"><div class="cg-dialog-content"><header><h2 id="cg-dialog-title"></h2><button class="cg-dialog-close" type="button" aria-label="Закрыть просмотр набора" autofocus>×</button></header><img class="cg-dialog-image" alt="" width="850" height="500"><div class="cg-dialog-bottom"><p class="cg-dialog-summary"></p><p class="cg-dialog-description"></p><button type="button" class="button" data-cg-order>Заказать</button></div></div></dialog>
 </main>

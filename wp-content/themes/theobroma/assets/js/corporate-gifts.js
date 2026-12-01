@@ -100,8 +100,8 @@
       const image = dialog.querySelector('.cg-dialog-image');
       image.src = source.src;
       image.alt = source.alt;
-      dialog.querySelector('.cg-dialog-description').textContent = card.querySelector('.cg-gift-copy p').textContent;
-      dialog.querySelector('.cg-price').textContent = card.querySelector('.cg-price').textContent;
+      dialog.querySelector('.cg-dialog-summary').textContent = card.querySelector('.cg-gift-copy p').textContent;
+      dialog.querySelector('.cg-dialog-description').textContent = card.dataset.cgDescription;
       dialog.showModal();
       document.documentElement.classList.add('cg-dialog-open');
     });
