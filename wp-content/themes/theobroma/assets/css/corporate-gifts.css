@@ -314,3 +314,11 @@
   .cg-hero-terms { gap:.45rem; margin:.8rem 0 1rem; }
   .cg-hero-terms li { min-height:2.5rem; padding:.35rem .45rem; }
 }
+
+/* Allocate space by label length so all three terms remain single-line. */
+.cg-hero-terms { grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr); }
+.cg-hero-terms li { white-space:nowrap; }
+@media (max-width:600px) {
+  .cg-hero-terms { gap:.4rem; }
+  .cg-hero-terms li { min-height:2rem; padding:.35rem .25rem; font-size:clamp(.7rem,3.1vw,.75rem); }
+}
