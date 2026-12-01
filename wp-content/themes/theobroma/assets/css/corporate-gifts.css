@@ -270,7 +270,7 @@
 }
 
 /* Corporate offer: keep the complete headline readable at every width. */
-.corporate-redesign .cg-hero h1.cg-business-title { max-width:42rem; font-size:clamp(1.75rem,2.8vw,2.65rem); line-height:1.04; text-transform:uppercase; text-wrap:balance; }
+.corporate-redesign .cg-hero h1.cg-business-title { max-width:58rem; font-size:clamp(2rem,4.2vw,3.8rem); line-height:1.04; text-transform:uppercase; text-wrap:balance; }
 .cg-business-title + .cg-intro { max-width:37rem; }
 
 /* Real project photography: preserve complete logos and packaging. */
@@ -304,4 +304,10 @@
 /* Keep the mobile fade fixed to the photo instead of the growing hero height. */
 @media (max-width:600px) {
   .cg-hero::after { background:linear-gradient(180deg,rgba(252,249,247,0) 10rem,var(--paper) 17rem); }
+}
+
+.cg-business-title em { display:block; }
+@media (max-width:600px) {
+  .corporate-redesign .cg-hero h1.cg-business-title { font-size:clamp(1.75rem,7.2vw,2rem); }
+  .cg-business-title em { display:inline; }
 }
