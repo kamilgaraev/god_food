@@ -119,11 +119,24 @@
       image.alt = source.alt;
       dialog.querySelector('.cg-dialog-summary').textContent = card.querySelector('.cg-gift-copy p').textContent;
       dialog.querySelector('.cg-dialog-description').textContent = card.dataset.cgDescription;
+      const facts = dialog.querySelector('.cg-dialog-facts');
+      const fullFacts = card.querySelector('[data-cg-full-facts]');
+      facts.replaceChildren(...Array.from(fullFacts.content.cloneNode(true).children));
+      const thumbnails = dialog.querySelector('.cg-dialog-thumbnails');
+      const gallery = card.querySelector('[data-cg-gallery]');
+      thumbnails.replaceChildren(...Array.from(gallery.content.cloneNode(true).children));
+      thumbnails.hidden = thumbnails.children.length <= 1;
       dialog.showModal();
       document.documentElement.classList.add('cg-dialog-open');
     });
   });
   if (dialog) {
+    dialog.querySelector('.cg-dialog-thumbnails').addEventListener('click', event => {
+      const button = event.target.closest('[data-cg-image]');
+      if (!button) return;
+      dialog.querySelector('.cg-dialog-image').src = button.dataset.cgImage;
+      dialog.querySelectorAll('[data-cg-image]').forEach(item => item.setAttribute('aria-pressed', item === button ? 'true' : 'false'));
+    });
     dialog.addEventListener('keydown', event => {
       if (event.key !== 'Tab') return;
       const targets = Array.from(dialog.querySelectorAll('button:not([disabled]),a[href],input:not([type="hidden"]),select,textarea,[tabindex="0"]'));

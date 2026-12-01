@@ -377,3 +377,38 @@
   }
   .corporate-redesign .cg-hero-actions .button[download]:hover { background-color:#fbf6eb !important; }
 }
+/* Presentation catalog: scannable production terms and detailed gift viewer. */
+.cg-gift-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; width:100%; margin:.25rem 0 1rem; }
+.cg-gift-facts div { min-width:0; }
+.cg-gift-facts dt { margin-bottom:.3rem; color:#74695b; font-size:.7rem; line-height:1.45; }
+.cg-gift-facts dd { margin:0; color:var(--ink); font-size:.8125rem; line-height:1.5; overflow-wrap:anywhere; }
+.cg-gift-photo-note { color:#74695b; font-size:.7rem; line-height:1.4; }
+.cg-dialog-facts { grid-column:1/-1; min-width:0; margin-block:1rem 1.5rem; }
+.cg-dialog-facts .cg-gift-facts { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 1.5rem; }
+.cg-dialog-facts .cg-gift-facts dt { font-size:.75rem; }
+.cg-dialog-facts .cg-gift-facts dd { font-size:.875rem; }
+.cg-gift-fact-wide { grid-column:1/-1; }
+.cg-dialog-description:empty { display:none; }
+.cg-dialog-thumbnails { display:flex; flex-wrap:wrap; gap:.625rem; margin-top:.75rem; }
+.cg-dialog-thumbnails[hidden] { display:none; }
+.cg-dialog-thumbnails button { width:4.5rem; height:4.5rem; padding:.2rem; border:1px solid #d8c9b3; border-radius:.25rem; background:var(--paper); cursor:pointer; }
+.cg-dialog-thumbnails button[aria-pressed="true"] { border-color:var(--cg-gold); box-shadow:inset 0 0 0 1px var(--cg-gold); }
+.cg-dialog-thumbnails img { display:block; width:100%; height:100%; object-fit:contain; }
+@media (max-width:600px) {
+  .cg-dialog-facts .cg-gift-facts { gap:.8rem; }
+  .cg-dialog-facts .cg-gift-facts dd { font-size:.8125rem; }
+}
+
+.cg-dialog-image { aspect-ratio:16/10; max-height:42dvh; }
+.cg-dialog-bottom > .button { grid-column:1/-1; justify-self:end; }
+@media (max-width:600px) { .cg-dialog-bottom > .button { width:100%; min-width:0; } }
+
+/* Match the production card presentation, retaining the new fact row. */
+.cg-gift-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.cg-gift-image { aspect-ratio:360/210; }
+.cg-gift-image img { object-fit:cover; }
+@media (max-width:900px) { .cg-gift-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) {
+  .cg-gift-grid { grid-template-columns:1fr; }
+  .cg-gift-image { aspect-ratio:360/240; }
+}

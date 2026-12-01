@@ -1,12 +1,8 @@
 <?php
 $asset_base = get_template_directory_uri() . '/assets/images/corporate/';
 $catalog_url = esc_url(theobroma_content('corporate_catalog_url'), array('http', 'https'));
-$gifts = array(
-    array('name' => 'Три батончика', 'image' => 'gift-three-bars.jpeg', 'description' => 'Три батончика по 30 г в подарочной коробке. Общий вес — 90 г.', 'detail' => 'Молочный шоколад с фундуком, молочный с малиной и горький 59% с вишней и зелёной гречкой. Возможности брендирования, тираж и сроки уточним при расчёте.'),
-    array('name' => 'Пять батончиков', 'image' => 'gift-five-bars.jpeg', 'description' => 'Пять батончиков по 30 г в подарочной коробке. Общий вес — 150 г.', 'detail' => 'Молочный шоколад с фундуком, с малиной, с клубникой, на козьем молоке и горький 59% с вишней и зелёной гречкой. Возможности брендирования, тираж и сроки уточним при расчёте.'),
-    array('name' => 'Шоколад и два батончика', 'image' => 'gift-chocolate-two-bars.jpeg', 'description' => 'Шоколад 100 г и два батончика по 30 г. Общий вес — 160 г.', 'detail' => 'Набор в подарочной коробке. Возможности брендирования, тираж и сроки уточним при расчёте.'),
-    array('name' => 'Большой шоколадный набор', 'image' => 'gift-large-chocolate.jpeg', 'description' => 'Два шоколада по 100 г и три батончика по 30 г. Общий вес — 290 г.', 'detail' => 'Набор в большой подарочной коробке. Возможности брендирования, тираж и сроки уточним при расчёте.'),
-);
+require_once __DIR__ . '/../../inc/corporate-gift-catalog.php';
+$gifts = theobroma_corporate_gift_catalog();
 $details = array(
     array('Открытка и вкладка', 'Ваш текст и логотип на вкладыше внутри коробки.', 'Можете прислать нам пример или мы предложим свой вариант.'),
     array('Лента и стикер', 'Фирменные цвета ленты, стикер-пломба с логотипом, тиснение на крафте.', 'Цвета и стили подбираются при участии арт-директора.'),
@@ -70,11 +66,8 @@ $site_reviews = get_posts(array('post_type' => 'theobroma_review', 'post_status'
     <section class="cg-solutions cg-shell" aria-labelledby="cg-solutions-title">
         <h2 id="cg-solutions-title">Готовые <em>решения</em></h2>
         <div class="cg-gift-grid">
-            <?php foreach ($gifts as $index => $gift) : ?>
-                <article class="cg-gift" data-cg-gift data-cg-description="<?php echo esc_attr($gift['detail']); ?>">
-                    <a class="cg-gift-image" href="#corporate-request" data-cg-open="<?php echo esc_attr((string) $index); ?>" aria-label="Подробнее о наборе «<?php echo esc_attr($gift['name']); ?>»"><img src="<?php echo esc_url($asset_base . $gift['image']); ?>" alt="Подарочный набор «<?php echo esc_attr($gift['name']); ?>»" width="720" height="430" loading="lazy" decoding="async"></a>
-                    <div class="cg-gift-copy"><h3>«<?php echo esc_html($gift['name']); ?>»</h3><p><?php echo esc_html($gift['description']); ?></p><a class="button" href="#corporate-request" data-cg-open="<?php echo esc_attr((string) $index); ?>">Рассчитать<span class="screen-reader-text"> набор «<?php echo esc_html($gift['name']); ?>»</span></a></div>
-                </article>
+            <?php foreach (array_merge($gifts, theobroma_corporate_other_gifts()) as $index => $gift) : ?>
+                <?php include __DIR__ . '/../corporate/gift-card.php'; ?>
             <?php endforeach; ?>
         </div>
     </section>
@@ -128,5 +121,5 @@ $site_reviews = get_posts(array('post_type' => 'theobroma_review', 'post_status'
             </form>
         </div>
     </div></section>
-    <dialog class="cg-dialog" aria-labelledby="cg-dialog-title"><div class="cg-dialog-content"><header><h2 id="cg-dialog-title"></h2><button class="cg-dialog-close" type="button" aria-label="Закрыть просмотр набора" autofocus>×</button></header><img class="cg-dialog-image" alt="" width="850" height="500"><div class="cg-dialog-bottom"><p class="cg-dialog-summary"></p><p class="cg-dialog-description"></p><button type="button" class="button" data-cg-order>Рассчитать на мой тираж</button></div></div></dialog>
+    <dialog class="cg-dialog" aria-labelledby="cg-dialog-title"><div class="cg-dialog-content"><header><h2 id="cg-dialog-title"></h2><button class="cg-dialog-close" type="button" aria-label="Закрыть просмотр набора" autofocus>×</button></header><img class="cg-dialog-image" alt="" width="850" height="500"><div class="cg-dialog-thumbnails" hidden aria-label="Фотографии набора"></div><div class="cg-dialog-bottom"><p class="cg-dialog-summary"></p><p class="cg-dialog-description"></p><div class="cg-dialog-facts"></div><button type="button" class="button" data-cg-order>Рассчитать на мой тираж</button></div></div></dialog>
 </main>
