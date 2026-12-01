@@ -14,6 +14,23 @@
   });
   root.classList.add('cg-media-ready');
 
+  // Mobile hero uses the actual sticky header and copy height, including reflows.
+  const siteHeader = document.querySelector('.site-header');
+  const heroContent = root.querySelector('.cg-hero-content');
+  const syncHeroMeasurements = () => {
+    if (siteHeader) root.style.setProperty('--cg-header-height', `${Math.ceil(siteHeader.getBoundingClientRect().height)}px`);
+    if (heroContent) root.style.setProperty('--cg-hero-copy-height', `${Math.ceil(heroContent.getBoundingClientRect().height)}px`);
+  };
+  syncHeroMeasurements();
+  if ('ResizeObserver' in window) {
+    const heroMeasurements = new ResizeObserver(syncHeroMeasurements);
+    if (siteHeader) heroMeasurements.observe(siteHeader);
+    if (heroContent) heroMeasurements.observe(heroContent);
+  } else {
+    window.addEventListener('resize', syncHeroMeasurements, { passive: true });
+  }
+
+
   const heroVideo = root.querySelector('[data-cg-video]');
   const videoToggle = root.querySelector('[data-cg-video-toggle]');
   if (heroVideo && videoToggle) {
