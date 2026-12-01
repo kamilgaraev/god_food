@@ -52,9 +52,7 @@ $site_reviews = get_posts(array('post_type' => 'theobroma_review', 'post_status'
             <p class="cg-intro">Премиальные шоколадные наборы для сотрудников, клиентов и партнёров. Собственное производство, индивидуальное оформление, доставка по России.</p>
             <ul class="cg-hero-terms" aria-label="Условия корпоративного заказа">
                 <li>от 10 наборов</li>
-                <li>от 750 ₽ за набор</li>
                 <li>от 10 рабочих дней</li>
-                <li>счёт и закрывающие документы</li>
                 <li>оплата 50/50</li>
             </ul>
             <div class="cg-hero-actions"><a class="button" href="#corporate-request">Рассчитать заказ</a><?php if ($catalog_url !== '') : ?><a class="button" href="<?php echo $catalog_url; ?>" download>Скачать презентацию</a><?php endif; ?></div>
