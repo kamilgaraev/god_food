@@ -270,7 +270,7 @@
 }
 
 /* Corporate offer: keep the complete headline readable at every width. */
-.corporate-redesign .cg-hero h1.cg-business-title { max-width:42rem; font-size:clamp(2rem,4.2vw,3.8rem); line-height:1.04; text-transform:none; text-wrap:balance; }
+.corporate-redesign .cg-hero h1.cg-business-title { max-width:42rem; font-size:clamp(1.75rem,2.8vw,2.65rem); line-height:1.04; text-transform:uppercase; text-wrap:balance; }
 .cg-business-title + .cg-intro { max-width:37rem; }
 
 /* Real project photography: preserve complete logos and packaging. */
@@ -290,3 +290,18 @@
 .cg-gift-image img,.cg-dialog-image { object-fit:contain; }
 .cg-portfolio-controls[hidden] { display:none; }
 @media (max-width:600px) { .cg-gift-grid { grid-template-columns:1fr; } }
+
+/* Aligned commercial terms: three cells, then a wide documents cell. */
+.cg-hero-terms { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.5rem; max-width:32rem; padding:0; margin:1.1rem 0 1.3rem; list-style:none; }
+.cg-hero-terms li { grid-column:span 2; display:flex; align-items:center; justify-content:center; min-height:2rem; padding:.35rem .65rem; border:1px solid #b69b67; border-radius:2rem; background:rgba(252,249,247,.8); color:#51422c; font-size:.75rem; line-height:1.3; text-align:center; }
+.cg-hero-terms li:nth-child(4) { grid-column:span 4; }
+@media (max-width:600px) {
+  .cg-hero-terms { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+  .cg-hero-terms li { grid-column:auto; min-height:2rem; padding:.35rem .6rem; font-size:.75rem; }
+  .cg-hero-terms li:nth-child(4) { grid-column:span 2; grid-row:3; }
+  .cg-hero-terms li:nth-child(5) { grid-column:2; grid-row:2; }
+}
+/* Keep the mobile fade fixed to the photo instead of the growing hero height. */
+@media (max-width:600px) {
+  .cg-hero::after { background:linear-gradient(180deg,rgba(252,249,247,0) 10rem,var(--paper) 17rem); }
+}
