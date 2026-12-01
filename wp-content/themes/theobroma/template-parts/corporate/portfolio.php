@@ -16,11 +16,17 @@ if (!$portfolio['enabled'] || $cards === array()) {
         <h2 id="cg-portfolio-title"><?php echo theobroma_corporate_section_heading($portfolio); ?></h2>
         <?php if ($portfolio['intro'] !== '') : ?><p class="cg-section-description"><?php echo esc_html($portfolio['intro']); ?></p><?php endif; ?>
     </header>
-    <div class="cg-portfolio-track" data-cg-track tabindex="0" role="region" aria-label="Примеры подарков Theobroma">
+    <div class="cg-portfolio-track" data-cg-track tabindex="0" role="region" aria-label="Корпоративные кейсы Theobroma">
         <?php foreach ($cards as $card) : ?>
         <article class="cg-portfolio-card">
             <div class="cg-portfolio-photo"><?php echo $card['image']; ?></div>
             <h3><?php echo esc_html($card['item']['title']); ?></h3>
+            <?php if ($card['item']['quantity'] !== '' || $card['item']['duration'] !== '') : ?>
+            <dl class="cg-case-facts">
+                <?php if ($card['item']['quantity'] !== '') : ?><div><dt>Тираж</dt><dd><?php echo esc_html($card['item']['quantity']); ?></dd></div><?php endif; ?>
+                <?php if ($card['item']['duration'] !== '') : ?><div><dt>Срок</dt><dd><?php echo esc_html($card['item']['duration']); ?></dd></div><?php endif; ?>
+            </dl>
+            <?php endif; ?>
             <?php if ($card['item']['text'] !== '') : ?><p><?php echo esc_html($card['item']['text']); ?></p><?php endif; ?>
         </article>
         <?php endforeach; ?>

@@ -64,6 +64,10 @@ function theobroma_corporate_admin_row(string $section, string $index, array $it
         <div class="cs-admin-copy">
             <?php theobroma_corporate_admin_field($prefix . '[title]', 'Название', $item['title']); ?>
             <?php theobroma_corporate_admin_field($prefix . '[text]', 'Описание', $item['text'], true); ?>
+            <?php if ($section === 'portfolio') : ?>
+            <?php theobroma_corporate_admin_field($prefix . '[quantity]', 'Тираж', $item['quantity'] ?? ''); ?>
+            <?php theobroma_corporate_admin_field($prefix . '[duration]', 'Срок', $item['duration'] ?? ''); ?>
+            <?php endif; ?>
             <?php if ($section === 'portfolio') : ?><?php theobroma_corporate_admin_field($prefix . '[alt]', 'Описание фото для незрячих пользователей (если пусто — название)', $item['alt']); ?><?php endif; ?>
         </div>
         <div class="cs-admin-row-actions">

@@ -143,6 +143,8 @@
     const buttons = Array.from(carousel.querySelectorAll('[data-cg-direction]'));
     function sync() {
       const max = track.scrollWidth - track.clientWidth;
+      const controls = carousel.querySelector('.cg-portfolio-controls');
+      if (controls) controls.hidden = max < 2;
       buttons.forEach(button => { button.disabled = Number(button.dataset.cgDirection) < 0 ? track.scrollLeft < 2 : track.scrollLeft >= max - 2; });
     }
     buttons.forEach(button => button.addEventListener('click', () => {

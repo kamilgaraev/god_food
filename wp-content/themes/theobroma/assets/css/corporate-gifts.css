@@ -268,3 +268,25 @@
   .cg-ribbon-group span::after { display:none; }
   .cg-ribbon-group[aria-hidden] { display:none; }
 }
+
+/* Corporate offer: keep the complete headline readable at every width. */
+.corporate-redesign .cg-hero h1.cg-business-title { max-width:42rem; font-size:clamp(2rem,4.2vw,3.8rem); line-height:1.04; text-transform:none; text-wrap:balance; }
+.cg-business-title + .cg-intro { max-width:37rem; }
+
+/* Real project photography: preserve complete logos and packaging. */
+.cg-portfolio-card { flex-basis:calc((100% - 2.5rem)/3); }
+.cg-portfolio-photo { aspect-ratio:4/3; }
+.cg-portfolio-photo img { object-fit:contain; }
+.cg-case-facts { display:flex; flex-wrap:wrap; gap:.75rem 1.75rem; margin:.9rem 0; }
+.cg-case-facts div { min-width:0; }
+.cg-case-facts dt { margin-bottom:.2rem; color:#74695b; font-size:.75rem; }
+.cg-case-facts dd { margin:0; font-size:1rem; color:var(--ink); }
+@media (max-width:900px) { .cg-portfolio-card { flex-basis:calc((100% - 1rem)/2); } }
+@media (max-width:600px) { .cg-portfolio-card { flex-basis:88%; } }
+
+/* Supplied product photos keep complete packaging in cards and the viewer. */
+.cg-gift-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.cg-gift-image { aspect-ratio:16/9; }
+.cg-gift-image img,.cg-dialog-image { object-fit:contain; }
+.cg-portfolio-controls[hidden] { display:none; }
+@media (max-width:600px) { .cg-gift-grid { grid-template-columns:1fr; } }

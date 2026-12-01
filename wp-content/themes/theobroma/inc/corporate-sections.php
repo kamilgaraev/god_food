@@ -6,14 +6,13 @@ function theobroma_corporate_sections_defaults(): array {
     return array(
         'portfolio' => array(
             'enabled' => true,
-            'title' => 'Подарки с вашим характером',
-            'title_accent' => 'характером',
-            'intro' => 'Несколько примеров подарков Theobroma. Подберём состав и оформление под вашу компанию, повод и бюджет.',
+            'title' => 'Реальные корпоративные кейсы',
+            'title_accent' => 'кейсы',
+            'intro' => 'Новогодние наборы и оформление для компаний.',
             'items' => array(
-                array('title' => 'Знак внимания', 'text' => 'Шоколад в крафт-конверте с лентой и персональной открыткой.', 'asset' => 'discovery-original.png', 'attachment_id' => 0, 'alt' => 'Набор Theobroma в крафт-конверте'),
-                array('title' => 'В фирменных цветах', 'text' => 'Подарочная коробка, любимые вкусы и детали, которые рассказывают о вашем бренде.', 'asset' => 'for-her-original.png', 'attachment_id' => 0, 'alt' => 'Подарочная коробка шоколада Theobroma'),
-                array('title' => 'Личное послание', 'text' => 'Открытка с вашим текстом превращает подарок в тёплое обращение к получателю.', 'asset' => 'personalization-original.png', 'attachment_id' => 0, 'alt' => 'Персональная открытка на подарке Theobroma'),
-                array('title' => 'Особый повод', 'text' => 'Премиальный набор в коробке с тиснением логотипа. Состав собираем под ваш запрос.', 'asset' => 'premium-original.png', 'attachment_id' => 0, 'alt' => 'Премиальный подарочный набор Theobroma'),
+                array('title' => 'ОКЕ инструменты', 'text' => 'Новогодние наборы. Разработка и согласование дизайна шуберов, печать и сборка наборов.', 'quantity' => '450 наборов', 'duration' => '14 дней', 'asset' => 'case-oke-newyear.jpeg', 'attachment_id' => 0, 'alt' => 'Новогодний набор для компании ОКЕ инструменты с брендированным шубером'),
+                array('title' => 'Loft Hall', 'text' => 'Новогоднее оформление. Срок — с момента согласования дизайна.', 'quantity' => '50 штук', 'duration' => '7 дней', 'asset' => 'case-loft-hall-newyear.jpeg', 'attachment_id' => 0, 'alt' => 'Шоколад Theobroma в новогоднем оформлении Loft Hall'),
+                array('title' => 'ТНС ЭНЕРГО', 'text' => 'Новогодние наборы. Разработка и согласование дизайна шуберов, печать и сборка наборов.', 'quantity' => '75 наборов', 'duration' => '12 дней', 'asset' => 'case-tns-energo-newyear.jpeg', 'attachment_id' => 0, 'alt' => 'Подарочная коробка с логотипом ТНС ЭНЕРГО'),
             ),
         ),
         'process' => array(
@@ -50,7 +49,7 @@ function theobroma_sanitize_corporate_sections(mixed $value): array {
         }
         return $multiline ? sanitize_textarea_field((string) $value) : sanitize_text_field((string) $value);
     };
-    $assets = array_column($defaults['portfolio']['items'], 'asset');
+    $assets = array_merge(array_column($defaults['portfolio']['items'], 'asset'), array('discovery-original.png', 'for-her-original.png', 'personalization-original.png', 'premium-original.png'));
 
     foreach ($defaults as $section => $fallback) {
         $candidate = isset($input[$section]) && is_array($input[$section]) ? $input[$section] : array();
@@ -78,6 +77,8 @@ function theobroma_sanitize_corporate_sections(mixed $value): array {
                 continue;
             }
             if ($section === 'portfolio') {
+                $item['quantity'] = $text($row['quantity'] ?? '');
+                $item['duration'] = $text($row['duration'] ?? '');
                 $id = isset($row['attachment_id']) && is_scalar($row['attachment_id']) ? (int) $row['attachment_id'] : 0;
                 $item['attachment_id'] = $id > 0 && wp_attachment_is_image($id) ? $id : 0;
                 $item['asset'] = isset($row['asset']) && in_array($row['asset'], $assets, true) ? $row['asset'] : '';

@@ -46,8 +46,11 @@ require dirname(__DIR__) . '/wp-content/themes/theobroma/inc/admin-corporate-sec
 require dirname(__DIR__) . '/wp-content/themes/theobroma/inc/corporate-content.php';
 
 $defaults = theobroma_corporate_sections_defaults();
+$factFixture = theobroma_sanitize_corporate_sections(array('portfolio' => array('items' => array(array('title' => 'Клиент', 'quantity' => '<b>450 наборов</b>', 'duration' => '<script>14 дней</script>')))));
+check($factFixture['portfolio']['items'][0]['quantity'] === '450 наборов', 'Case quantity is editable and strips markup.');
+check($factFixture['portfolio']['items'][0]['duration'] === '14 дней', 'Case duration strips markup.');
 check(theobroma_corporate_sections() == $defaults, 'Unsaved settings must have useful initial content.');
-check(theobroma_corporate_section_heading($defaults['portfolio']) === 'Подарки с вашим <em>характером</em>', 'The default portfolio heading uses the existing gold accent.');
+check(theobroma_corporate_section_heading($defaults['portfolio']) === 'Реальные корпоративные <em>кейсы</em>', 'The default portfolio heading uses the existing gold accent.');
 check(theobroma_corporate_section_heading(array('title' => '<script> & Пример', 'title_accent' => 'Пример')) === '&lt;script&gt; &amp; <em>Пример</em>', 'Heading text is escaped around the trusted accent markup.');
 check(theobroma_corporate_section_heading(array('title' => 'Другой текст', 'title_accent' => 'характером')) === 'Другой текст', 'Existing custom headings remain unchanged when the accent phrase is absent.');
 check(theobroma_corporate_section_heading(array('title' => 'Без акцента', 'title_accent' => '')) === 'Без акцента', 'An empty accent is supported.');
