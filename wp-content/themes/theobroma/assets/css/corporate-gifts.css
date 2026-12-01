@@ -412,3 +412,9 @@
   .cg-gift-grid { grid-template-columns:1fr; }
   .cg-gift-image { aspect-ratio:360/240; }
 }
+
+/* Desktop terms use the same inset regardless of label length. */
+@media (min-width:701px) {
+  .cg-hero-terms { display:flex; max-width:none; }
+  .cg-hero-terms li { flex:0 0 auto; padding-inline:1.6rem; }
+}

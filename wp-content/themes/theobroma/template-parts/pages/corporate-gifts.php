@@ -66,7 +66,7 @@ $site_reviews = get_posts(array('post_type' => 'theobroma_review', 'post_status'
     <section class="cg-solutions cg-shell" aria-labelledby="cg-solutions-title">
         <h2 id="cg-solutions-title">Готовые <em>решения</em></h2>
         <div class="cg-gift-grid">
-            <?php foreach (array_merge($gifts, theobroma_corporate_other_gifts()) as $index => $gift) : ?>
+            <?php foreach ($gifts as $index => $gift) : ?>
                 <?php include __DIR__ . '/../corporate/gift-card.php'; ?>
             <?php endforeach; ?>
         </div>
