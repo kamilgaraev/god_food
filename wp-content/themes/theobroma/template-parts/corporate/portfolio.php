@@ -32,7 +32,7 @@ if (!$portfolio['enabled'] || $cards === array()) {
         <?php endforeach; ?>
     </div>
     <footer class="cg-portfolio-footer">
-        <a class="cg-text-link" href="#corporate-request">Обсудить ваш проект <span aria-hidden="true">↗</span></a>
+        <a class="button" href="#corporate-request">Рассчитать на мой тираж</a>
         <?php if (count($cards) > 1) : ?>
         <div class="cg-portfolio-controls"><button type="button" data-cg-direction="-1" aria-label="Предыдущие примеры подарков">←</button><button type="button" data-cg-direction="1" aria-label="Следующие примеры подарков">→</button></div>
         <?php endif; ?>
