@@ -121,5 +121,5 @@ $site_reviews = get_posts(array('post_type' => 'theobroma_review', 'post_status'
             </form>
         </div>
     </div></section>
-    <dialog class="cg-dialog" aria-labelledby="cg-dialog-title"><div class="cg-dialog-content"><header><h2 id="cg-dialog-title"></h2><button class="cg-dialog-close" type="button" aria-label="Закрыть просмотр набора" autofocus>×</button></header><img class="cg-dialog-image" alt="" width="850" height="500"><div class="cg-dialog-thumbnails" hidden aria-label="Фотографии набора"></div><div class="cg-dialog-bottom"><p class="cg-dialog-summary"></p><p class="cg-dialog-description"></p><div class="cg-dialog-facts"></div><button type="button" class="button" data-cg-order>Рассчитать на мой тираж</button></div></div></dialog>
+    <dialog class="cg-dialog" aria-labelledby="cg-dialog-title"><div class="cg-dialog-content"><header><h2 id="cg-dialog-title"></h2><button class="cg-dialog-close" type="button" aria-label="Закрыть просмотр набора" autofocus>×</button></header><img class="cg-dialog-image" alt="" width="850" height="500"><div class="cg-dialog-thumbnails" hidden aria-label="Фотографии набора"></div><div class="cg-dialog-bottom"><p class="cg-dialog-description"></p><div class="cg-dialog-facts"></div><button type="button" class="button" data-cg-order>Рассчитать на мой тираж</button></div></div></dialog>
 </main>

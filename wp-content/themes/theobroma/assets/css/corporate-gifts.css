@@ -177,8 +177,7 @@
 .cg-dialog-close { width:2.75rem; height:2.75rem; flex-shrink:0; border:0; background:transparent; color:var(--cg-gold); font:400 2.5rem/1 sans-serif; cursor:pointer; }
 .cg-dialog-image { width:100%; height:auto; max-height:58dvh; aspect-ratio:850/500; object-fit:cover; }
 .cg-dialog-bottom { display:grid; grid-template-columns:1fr auto; align-items:center; gap:.75rem 1.5rem; padding-top:1rem; }
-.cg-dialog-summary,.cg-dialog-description { grid-column:1/-1; margin:0; font-size:.875rem; line-height:1.5; }
-.cg-dialog-summary { color:#766c64; }
+.cg-dialog-description { grid-column:1/-1; margin:0; font-size:.875rem; line-height:1.5; }
 .cg-dialog-open { overflow:hidden; }
 @media (max-width:1300px) {
   .cg-carousel-controls { position:static; justify-content:center; gap:2rem; margin-top:1rem; }
