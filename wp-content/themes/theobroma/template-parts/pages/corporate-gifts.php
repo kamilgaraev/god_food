@@ -73,7 +73,7 @@ $site_reviews = get_posts(array('post_type' => 'theobroma_review', 'post_status'
         </div>
     </section>
     </div>
-    <?php get_template_part('template-parts/corporate/gift-examples'); ?>
+    <?php // Temporarily hidden: gift-examples content is retained for later restoration. ?>
     <?php get_template_part('template-parts/corporate/portfolio'); ?>
     <?php if ($gallery_enabled && $gallery !== array()) : ?>
     <section class="cg-gallery cg-shell" aria-labelledby="cg-gallery-title" data-cg-carousel>
