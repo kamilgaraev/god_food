@@ -32,7 +32,7 @@ $default_image_url = !empty($default_profile['image_url']) ? $default_profile['i
             <div class="home-hero__copy">
                 <p class="home-eyebrow" aria-hidden="true"><span>Абсолютно</span> <span>натуральный</span> <span>шоколад</span></p>
                 <div class="home-hero__lead">
-                    <p>Четыре ингредиента. Пористая кусковая текстура, которой нет ни у одной плитки в магазине.</p>
+                    <p>Шоколад премиального качества с чистым коротким составом, без белого сахара. Делаем для вас вручную небольшими партиями на своей фабрике в Подмосковье уже 12 лет.</p>
                     <div class="home-hero__actions">
                         <a class="home-button home-button--primary" href="#cacao-selector">Выберите свой вкус</a>
                         <a class="home-button home-button--secondary" href="<?php echo esc_url($gift_url); ?>">Подарочные наборы</a>
