@@ -123,5 +123,9 @@ function theobroma_corporate_portfolio_image(array $item, bool $admin = false): 
         return '';
     }
     $url = get_template_directory_uri() . '/assets/images/corporate/' . $item['asset'];
+    $path = dirname(__DIR__) . '/assets/images/corporate/' . $item['asset'];
+    if (is_file($path)) {
+        $url .= '?v=' . filemtime($path);
+    }
     return '<img src="' . esc_url($url) . '" alt="' . esc_attr($item['alt'] !== '' ? $item['alt'] : $item['title']) . '" loading="lazy" decoding="async">';
 }
