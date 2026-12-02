@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 define('THEOBROMA_MCP_DIR', __DIR__);
-foreach (['Auth.php', 'GuestAccess.php', 'Shop.php', 'Protocol.php', 'Admin.php', 'OAuth.php', 'Sandbox.php'] as $file) {
+foreach (['Auth.php', 'GuestAccess.php', 'HomePromo.php', 'Shop.php', 'Protocol.php', 'Admin.php', 'OAuth.php', 'Sandbox.php'] as $file) {
     if (is_file(__DIR__ . '/src/' . $file)) {
         require_once __DIR__ . '/src/' . $file;
     }
@@ -82,3 +82,5 @@ if (!wp_next_scheduled('theobroma_mcp_shop_cleanup')) { wp_schedule_event(time()
 \Theobroma\Mcp\Shop::boot();
 
 \Theobroma\Mcp\Sandbox::boot();
+
+\Theobroma\Mcp\HomePromo::boot();

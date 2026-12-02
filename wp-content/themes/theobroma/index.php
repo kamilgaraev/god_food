@@ -94,6 +94,10 @@ $default_image_url = !empty($default_profile['image_url']) ? $default_profile['i
         <?php endif; ?>
     </section>
 
+    <?php do_action('theobroma_mcp_home_promo'); ?>
+
+    <?php if (function_exists('theobroma_videos_section')) { theobroma_videos_section('reels'); } ?>
+
     <?php if ($cacao_settings['enabled'] && $enabled_cacao_percentages) : ?>
     <section class="home-cacao" id="cacao-selector" aria-labelledby="home-cacao-title">
         <div class="home-cacao__shell">
