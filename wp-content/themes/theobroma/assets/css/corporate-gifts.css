@@ -417,3 +417,8 @@
   .cg-hero-terms { display:flex; max-width:none; }
   .cg-hero-terms li { flex:0 0 auto; padding-inline:1.6rem; }
 }
+
+.cg-dimensions-order { white-space:nowrap; }
+@media (max-width:600px) {
+  .cg-dimensions-order { display:block; }
+}

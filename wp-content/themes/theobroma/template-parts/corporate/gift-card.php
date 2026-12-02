@@ -17,7 +17,7 @@
                             <div><dt>Вес шоколада</dt><dd><?php echo esc_html($gift['weight_label']); ?></dd></div>
                             <div><dt>Тираж</dt><dd><?php echo $gift['minimum_qty'] !== null ? 'от ' . esc_html((string) $gift['minimum_qty']) . ' шт.' : 'Уточним при расчёте'; ?></dd></div>
                             <div><dt>Срок</dt><dd><?php echo $gift['lead_workdays'] !== null ? 'от ' . esc_html((string) $gift['lead_workdays']) . ' рабочих дней' : 'Уточним при расчёте'; ?></dd></div>
-                            <?php if ($gift['dimensions'] !== '') : ?><div><dt>Размер упаковки (Д × Ш × В)</dt><dd><?php echo esc_html($gift['dimensions']); ?></dd></div><?php endif; ?>
+                            <?php if ($gift['dimensions'] !== '') : ?><div><dt>Размер упаковки <span class="cg-dimensions-order">(Д × Ш × В)</span></dt><dd><?php echo esc_html($gift['dimensions']); ?></dd></div><?php endif; ?>
                             <div class="cg-gift-fact-wide"><dt>Брендирование</dt><dd><?php echo esc_html($gift['branding']); ?></dd></div>
                         </dl>
                     </template>
