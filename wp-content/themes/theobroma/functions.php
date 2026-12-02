@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once get_template_directory() . '/inc/homepage.php';
 require_once get_template_directory() . '/inc/checkout-order-button.php';
+require_once get_template_directory() . '/inc/checkout-total.php';
 require_once get_template_directory() . '/inc/product-images.php';
 require_once get_template_directory() . '/inc/contact-request-validation.php';
 require_once get_template_directory() . '/inc/chocolate-sample-request.php';
@@ -669,15 +670,7 @@ add_filter('woocommerce_get_terms_and_conditions_checkbox_text', static function
     return 'Отправляя форму я соглашаюсь с <a href="' . esc_url($offer_url) . '">публичной офертой</a>';
 });
 
-function theobroma_checkout_total(): void {
-    if (!function_exists('WC') || !WC()->cart) {
-        return;
-    }
-    ?>
-    <div class="commerce-checkout-total"><span>Итоговая сумма:</span><strong><?php echo wp_kses_post(WC()->cart->get_total()); ?></strong></div>
-    <?php
-}
-add_action('woocommerce_checkout_after_terms_and_conditions', 'theobroma_checkout_total');
+
 
 function theobroma_checkout_afterword(): void {
     echo '<p class="commerce-checkout-afterword">Подтверждение заказа придёт на электронную почту. Статус заказа можно посмотреть в личном кабинете.</p>';
