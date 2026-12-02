@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Theobroma Customer MCP
- * Description: Покупательский MCP-сервер магазина: каталог, корзина, доставка и подтверждённые заказы. Только DEV.
- * Version: 1.1.0
+ * Description: Покупательский MCP-сервер магазина: каталог, корзина, доставка и подтверждённые заказы.
+ * Version: 1.2.0
  * Requires at least: 6.7
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce

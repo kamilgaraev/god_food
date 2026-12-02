@@ -29,13 +29,13 @@ final class Admin
             check_admin_referer('theobroma_mcp_admin');
             $action = sanitize_key((string) ($_POST['mcp_action'] ?? ''));
             if ($action === 'settings') {
-                $enabled = isset($_POST['enabled']) && defined('THEOBROMA_MCP_DEV') && THEOBROMA_MCP_DEV === true;
+                $enabled = isset($_POST['enabled']) && Auth::serverAllowed();
                 update_option(Auth::ENABLED, $enabled, false);
                 update_option(GuestAccess::OPTION, $enabled && isset($_POST['guest_checkout']), false);
-                $notice = $enabled ? 'MCP включён на DEV.' : 'MCP выключен.';
+                $notice = $enabled ? 'MCP включён.' : 'MCP выключен.';
             } elseif ($action === 'issue' && Auth::enabled()) {
                 try {
-                    $credential = Auth::issue(sanitize_text_field(wp_unslash((string) ($_POST['label'] ?? 'Private DEV client'))));
+                    $credential = Auth::issue(sanitize_text_field(wp_unslash((string) ($_POST['label'] ?? 'Private client'))));
                 } catch (\RuntimeException $error) {
                     $notice = 'Достигнут лимит ключей. Отзовите неиспользуемый ключ.';
                 }
@@ -46,12 +46,12 @@ final class Admin
         }
         ?>
         <div class="wrap">
-            <h1>Theobroma MCP — DEV</h1>
+            <h1>Theobroma MCP</h1>
             <p>Покупательский доступ к каталогу, отдельной корзине и собственным заказам. Это не административный доступ к WordPress.</p>
             <p>Адрес сервера: <code><?php echo esc_html(set_url_scheme(home_url('/mcp'), 'https')); ?></code>. Гостевой режим: без входа, агент получает отдельный ключ корзины автоматически. OAuth остаётся дополнительным вариантом. Секреты не помещайте в адрес URL или переписку.</p>
             <?php if ($notice !== ''): ?><div class="notice notice-info"><p><?php echo esc_html($notice); ?></p></div><?php endif; ?>
-            <?php if (!defined('THEOBROMA_MCP_DEV') || THEOBROMA_MCP_DEV !== true): ?>
-                <div class="notice notice-warning"><p>Для DEV требуется <code>define('THEOBROMA_MCP_DEV', true);</code> в конфигурации сервера. На production не включать.</p></div>
+            <?php if (!Auth::serverAllowed()): ?>
+                <div class="notice notice-warning"><p>Включение сервиса должно быть явно разрешено в конфигурации соответствующего окружения.</p></div>
             <?php endif; ?>
             <?php if ($credential !== null): ?>
                 <div class="notice notice-warning"><p>Ключ показан один раз; срок — 1 час. Выдавайте отдельный ключ каждому тестовому покупателю/клиенту.</p>
@@ -59,12 +59,12 @@ final class Admin
             <?php endif; ?>
             <form method="post">
                 <?php wp_nonce_field('theobroma_mcp_admin'); ?><input type="hidden" name="mcp_action" value="settings">
-                <label><input type="checkbox" name="enabled" value="1" <?php checked(Auth::enabled()); ?>> Включить MCP на DEV</label>
+                <label><input type="checkbox" name="enabled" value="1" <?php checked(Auth::enabled()); ?>> Включить MCP</label>
                 <p><label><input type="checkbox" name="guest_checkout" value="1" <?php checked(GuestAccess::enabled()); ?>> Гостевое оформление без входа: агент автоматически получает отдельный ключ корзины</label></p>
                 <?php submit_button('Сохранить'); ?>
             </form>
             <?php if (Auth::enabled()): ?>
-            <h2>Ключ для тестового клиента</h2>
+            <h2>Отдельный ключ клиента</h2>
             <form method="post">
                 <?php wp_nonce_field('theobroma_mcp_admin'); ?><input type="hidden" name="mcp_action" value="issue">
                 <label>Метка <input name="label" maxlength="100" required autocomplete="off" value="Private DEV client"></label>

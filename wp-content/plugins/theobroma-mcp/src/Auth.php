@@ -11,8 +11,19 @@ final class Auth
 
     public static function enabled(): bool
     {
-        return defined('THEOBROMA_MCP_DEV') && THEOBROMA_MCP_DEV === true
-            && (bool) get_option(self::ENABLED, false);
+        return self::serverAllowed() && (bool) get_option(self::ENABLED, false);
+    }
+
+    /** A DEV constant can never activate the public production service. */
+    public static function serverAllowed(): bool
+    {
+        $host = strtolower((string) parse_url(home_url('/'), PHP_URL_HOST));
+        $environment = (string) getenv('THEOBROMA_ENVIRONMENT');
+        if ($host === 'theobroma.one' || $environment === 'production') {
+            return $host === 'theobroma.one' && $environment === 'production'
+                && defined('THEOBROMA_MCP_LIVE') && THEOBROMA_MCP_LIVE === true;
+        }
+        return defined('THEOBROMA_MCP_DEV') && THEOBROMA_MCP_DEV === true;
     }
 
     public static function issue(string $label, int $ttl = 3600, ?string $principal = null, ?int $expectedEpoch = null): array

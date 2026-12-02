@@ -78,6 +78,7 @@ $default_image_url = !empty($default_profile['image_url']) ? $default_profile['i
         </div>
     </div>
 
+
     <section class="home-catalog" id="catalog" aria-labelledby="home-catalog-title">
         <div class="home-section-heading">
             <h2 id="home-catalog-title">Продукция Пища богов</h2>

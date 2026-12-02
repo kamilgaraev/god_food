@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 require '/var/www/html/wp-load.php';
-if (!defined('THEOBROMA_MCP_DEV') || THEOBROMA_MCP_DEV!==true || getenv('THEOBROMA_ENVIRONMENT')!=='staging' || wp_parse_url(home_url(),PHP_URL_HOST)!=='theobroma.uit-dev.ru') throw new RuntimeException('DEV maintenance only');
+if (!class_exists('Theobroma\\Mcp\\Auth')) { echo "MCP is not installed; no maintenance required\n"; return; }
+if (!\Theobroma\Mcp\Auth::serverAllowed()) throw new RuntimeException('MCP maintenance is not permitted in this environment');
 \Theobroma\Mcp\OAuth::cleanup();
 \Theobroma\Mcp\Shop::cleanup();
 // Only execute this plugin's due reservation releases. Do not start staging's general cron/queue.

@@ -27,12 +27,28 @@ final class Shop
         add_filter('woocommerce_order_needs_payment', [self::class, 'needsPayment'], PHP_INT_MAX, 2);
         add_filter('woocommerce_order_hold_stock_minutes', [self::class, 'holdMinutes'], PHP_INT_MAX, 2);
         add_action('theobroma_mcp_expire_order', [self::class, 'expireOrder']);
+        add_filter('woocommerce_cancel_unpaid_order', [self::class, 'cancelUnpaid'], PHP_INT_MAX, 2);
     }
 
     public static function holdMinutes(int $minutes, \WC_Order $order): int
     {
+        if (self::liveEnvironment()) { return $minutes; }
         $expires = (int) $order->get_meta('_theobroma_mcp_payment_expires_at', true);
         return $expires > 0 ? max(1, (int) ceil(($expires - time()) / 60)) : $minutes;
+    }
+
+    private static function liveEnvironment(): bool
+    {
+        return getenv('THEOBROMA_ENVIRONMENT') === 'production'
+            && strtolower((string)parse_url(home_url('/'), PHP_URL_HOST)) === 'theobroma.one';
+    }
+
+    /** Woo otherwise limits unpaid cancellation to created_via checkout/store-api. */
+    public static function cancelUnpaid(bool $cancel, \WC_Order $order): bool
+    {
+        if ($order->get_created_via() === 'theobroma-mcp' && $order->get_meta('_theobroma_mcp_ready', true) === 'yes'
+            && !$order->is_paid() && $order->has_status('pending')) { return true; }
+        return $cancel;
     }
 
     public static function needsPayment(bool $needsPayment, \WC_Order $order): bool
@@ -47,7 +63,10 @@ final class Shop
         if (!$order instanceof \WC_Order || $order->get_meta('_theobroma_mcp_ready', true) !== 'yes' || $order->is_paid() || !$order->has_status(['pending', 'failed'])) { return; }
         $expires = (int) $order->get_meta('_theobroma_mcp_payment_expires_at', true);
         if ($expires <= 0 || $expires > time()) { return; }
-        // Release only reservation rows. A late successful webhook must never be overwritten by cancellation.
+        // A provider redirect may remain payable after the native URL deadline.
+        // Live orders retain the store's ordinary Woo reservation/unpaid-order policy.
+        if (self::liveEnvironment()) { return; }
+        // DEV sandbox releases only reservation rows; no order status transition.
         // WooCommerce's ordinary unpaid-order lifecycle remains responsible for later cancellation.
         wc_release_stock_for_order($order);
     }
@@ -271,10 +290,26 @@ final class Shop
     private function deliveryOptions(): array
     {
         $settings = (array) get_option('theobroma_commerce_settings', []);
-        $providers = [['provider' => 'local_pickup', 'kinds' => ['pickup'], 'availability' => 'Requires a configured WooCommerce pickup rate for your destination.']];
-        if (class_exists('Cdek\\CdekApi') || ($settings['cdek_enabled'] ?? '') === 'yes') { $providers[] = ['provider' => 'cdek', 'kinds' => ['pickup', 'courier']]; }
-        if (($settings['ozon_enabled'] ?? '') === 'yes') { $providers[] = ['provider' => 'ozon', 'kinds' => ['pickup', 'courier']]; }
+        $providers = [];
+        if ($this->localPickupEnabled()) { $providers[] = ['provider' => 'local_pickup', 'kinds' => ['pickup'], 'availability' => 'A quote verifies the configured pickup zone for your destination.']; }
+        if (class_exists('Cdek\\CdekApi') || ($settings['cdek_enabled'] ?? '') === 'yes') { $providers[] = ['provider' => 'cdek', 'kinds' => ['pickup']]; }
+        $ozonSecret = defined('THEOBROMA_OZON_CLIENT_SECRET') ? (string)constant('THEOBROMA_OZON_CLIENT_SECRET') : (string)($settings['ozon_client_secret'] ?? '');
+        $ozonId = defined('THEOBROMA_OZON_CLIENT_ID') ? (string)constant('THEOBROMA_OZON_CLIENT_ID') : (string)($settings['ozon_client_id'] ?? '');
+        if (trim($ozonId) !== '' && trim($ozonSecret) !== '') { $providers[] = ['provider' => 'ozon', 'kinds' => ['pickup', 'courier'], 'availability' => 'Available only for a cart whose every product has an Ozon SKU; a quote verifies eligibility and destination.']; }
         return ['providers' => $providers, 'countries' => array_intersect_key(WC()->countries->get_shipping_countries(), WC()->countries->get_allowed_countries()), 'payment_methods' => array_values(array_map(static fn($g): array => ['id' => $g->id, 'title' => self::text($g->get_title())], $this->gateways(false))), 'unsupported' => ['coupons', 'loyalty_redemption', 'cash_on_delivery', 'saved_payment_methods', 'subscriptions'], 'terms_url' => self::termsUrl(), 'privacy_url' => self::privacyUrl()];
+    }
+
+    private function localPickupEnabled(): bool
+    {
+        if (!class_exists('WC_Shipping_Zones') || !class_exists('WC_Shipping_Zone')) { return false; }
+        $zones = \WC_Shipping_Zones::get_zones();
+        $zones[] = ['shipping_methods' => (new \WC_Shipping_Zone(0))->get_shipping_methods(true)];
+        foreach ($zones as $zone) {
+            foreach ((array)($zone['shipping_methods'] ?? []) as $method) {
+                if ($method->id === 'local_pickup' && $method->enabled === 'yes') { return true; }
+            }
+        }
+        return false;
     }
 
     private function points(array $args): array
