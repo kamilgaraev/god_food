@@ -445,5 +445,7 @@
 .cg-request-title-line { display:block; }
 .cg-request-response-time { white-space:nowrap; }
 @media (max-width:600px) {
-  .corporate-redesign .cg-request h2 { font-size:clamp(1.75rem,7.2vw,2.375rem); }
+  .corporate-redesign .cg-request h2 { font-size:clamp(1.75rem,8vw,2.375rem); }
 }
+
+.cg-response-accent { color:var(--cg-gold); }
