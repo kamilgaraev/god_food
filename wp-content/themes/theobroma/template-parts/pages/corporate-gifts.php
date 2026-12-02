@@ -46,10 +46,10 @@ $site_reviews = get_posts(array('post_type' => 'theobroma_review', 'post_status'
         <div class="cg-shell cg-hero-content">
             <h1 id="cg-title" class="cg-business-title">Корпоративные подарки из шоколада <em>с вашим логотипом</em></h1>
             <p class="cg-intro"><span>Премиальные шоколадные наборы для сотрудников, клиентов и партнёров.</span><span class="cg-intro-extra"> Собственное производство, индивидуальное оформление, доставка по России.</span></p>
-            <ul class="cg-hero-terms" aria-label="Условия корпоративного заказа">
+            <ul class="cg-hero-terms" aria-label="Преимущества корпоративного заказа">
                 <li>от 10 наборов</li>
-                <li>от 10 рабочих дней</li>
-                <li>оплата 50/50</li>
+                <li>без белого сахара</li>
+                <li>своя фабрика</li>
             </ul>
             <div class="cg-hero-actions"><a class="button" href="#corporate-request">Рассчитать заказ</a><?php if ($catalog_url !== '') : ?><a class="button" href="<?php echo $catalog_url; ?>" download>Скачать презентацию</a><?php endif; ?></div>
 
