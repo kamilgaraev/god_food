@@ -38,6 +38,7 @@ $settings['stories']['items']=[
 ];
 $titles=['Мир Theobroma','Горький шоколад','Как рождается шоколад','Момент вкуса','Маленькое удовольствие','Шоколадная мечта','Маленькие открытия','Пробуем вместе','Шоколадная история'];
 $settings['reels']['enabled']=true;
+$settings['reels']['title']='Моменты со вкусом';
 $settings['reels']['items']=[];
 foreach($titles as $i=>$title){$id=sprintf('reel-%02d',$i+1);$settings['reels']['items'][]=$item($title,'reels/'.$id.'-hq.mp4','reels/'.$id.'-hq.webp');}
 update_option('theobroma_videos',theobroma_videos_sanitize($settings),false);

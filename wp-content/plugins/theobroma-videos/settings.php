@@ -4,7 +4,7 @@ function theobroma_videos_defaults(): array {
     $section = ['enabled' => false, 'title' => '', 'description' => '', 'items' => []];
     return [
         'stories' => array_replace($section, ['title' => 'Ближе к Theobroma']),
-        'reels' => array_replace($section, ['title' => 'Шоколад в движении']),
+        'reels' => array_replace($section, ['title' => 'Моменты со вкусом']),
     ];
 }
 
