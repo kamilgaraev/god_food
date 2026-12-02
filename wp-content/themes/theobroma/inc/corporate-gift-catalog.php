@@ -6,7 +6,7 @@ function theobroma_corporate_gift_catalog(): array {
     return array(
         array(
             'name' => 'Конверт с двумя батончиками',
-            'images' => array('discovery-original.png'),
+            'images' => array('catalog-envelope-two-bars.webp'),
             'description' => 'Два батончика по 30 г — молочный и горький — в подарочном конверте.',
             'contents' => 'Два батончика по 30 г — молочный и горький.',
             'weight_grams' => 60,
@@ -15,7 +15,7 @@ function theobroma_corporate_gift_catalog(): array {
             'lead_workdays' => 10,
             'dimensions' => '20 × 15 × 3 см',
             'branding' => 'Конверт или пакет с вашим дизайном, наклейка с логотипом. Принимаем ваш макет или разрабатываем его сами.',
-            'photo_note' => 'На фото — пример оформления. В предложение входят два батончика по 30 г.',
+            'photo_note' => '',
             'source_page' => 8,
         ),
         array(
