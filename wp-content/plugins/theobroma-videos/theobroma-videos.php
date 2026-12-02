@@ -39,8 +39,8 @@ function theobroma_videos_section(string $kind): void {
                 <?php if ($section['description']) : ?><p><?php echo esc_html($section['description']); ?></p><?php endif; ?>
             </div>
             <div class="theobroma-videos__arrows" aria-label="Прокрутить ленту" hidden>
-                <button type="button" data-video-scroll="-1" aria-label="Прокрутить назад"><svg viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path d="M16 6 8 16l8 10"/></svg></button>
-                <button type="button" data-video-scroll="1" aria-label="Прокрутить вперёд"><svg viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path d="m8 6 8 10-8 10"/></svg></button>
+                <button type="button" data-video-scroll="-1" aria-label="Прокрутить назад"><span aria-hidden="true">‹</span></button>
+                <button type="button" data-video-scroll="1" aria-label="Прокрутить вперёд"><span aria-hidden="true">›</span></button>
             </div>
         </div>
         <div class="theobroma-videos__track">
