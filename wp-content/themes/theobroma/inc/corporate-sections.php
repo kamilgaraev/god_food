@@ -11,7 +11,7 @@ function theobroma_corporate_sections_defaults(): array {
             'intro' => 'Новогодние наборы и оформление для компаний.',
             'items' => array(
                 array('title' => 'ОКЕ инструменты', 'text' => 'Новогодние наборы. Разработка и согласование дизайна шуберов, печать и сборка наборов.', 'quantity' => '450 наборов', 'duration' => '14 дней', 'asset' => 'case-oke-newyear.jpeg', 'attachment_id' => 0, 'alt' => 'Новогодний набор для компании ОКЕ инструменты с брендированным шубером'),
-                array('title' => 'Loft Hall', 'text' => 'Новогоднее оформление.', 'quantity' => '50 штук', 'duration' => '7 дней', 'asset' => 'case-loft-hall-newyear.jpeg', 'attachment_id' => 0, 'alt' => 'Шоколад Theobroma в новогоднем оформлении Loft Hall'),
+                array('title' => 'Loft Hall', 'text' => 'Новогоднее оформление. Разработка и согласование дизайна, печать и сборка.', 'quantity' => '50 штук', 'duration' => '7 дней', 'asset' => 'case-loft-hall-newyear.jpeg', 'attachment_id' => 0, 'alt' => 'Шоколад Theobroma в новогоднем оформлении Loft Hall'),
                 array('title' => 'ТНС ЭНЕРГО', 'text' => 'Новогодние наборы. Разработка и согласование дизайна шуберов, печать и сборка наборов.', 'quantity' => '75 наборов', 'duration' => '12 дней', 'asset' => 'case-tns-energo-newyear.jpeg', 'attachment_id' => 0, 'alt' => 'Подарочная коробка с логотипом ТНС ЭНЕРГО'),
             ),
         ),
