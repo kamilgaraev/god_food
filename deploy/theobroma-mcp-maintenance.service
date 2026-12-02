@@ -1,0 +1,7 @@
+[Unit]
+Description=Theobroma DEV MCP cleanup and expired stock reservations
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker exec god-food-wordpress-1 php /opt/theobroma-scripts/mcp-maintenance.php
