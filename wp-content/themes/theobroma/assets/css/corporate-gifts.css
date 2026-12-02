@@ -449,3 +449,9 @@
 }
 
 .cg-response-accent { color:var(--cg-gold); }
+
+.cg-gift-examples .cg-portfolio-card { flex-basis:calc((100% - 3.75rem)/4); }
+.cg-gift-examples .cg-portfolio-photo { aspect-ratio:3/4; }
+.cg-gift-examples .cg-portfolio-photo img { object-fit:cover; }
+@media (max-width:900px) { .cg-gift-examples .cg-portfolio-card { flex-basis:calc((100% - 1.25rem)/2); } }
+@media (max-width:600px) { .cg-gift-examples .cg-portfolio-card { flex-basis:88%; } }
