@@ -440,3 +440,10 @@
   }
   .cg-portfolio-card,.cg-gallery-photo { scroll-snap-stop:always; }
 }
+
+.cg-request h2 { line-height:1.08; }
+.cg-request-title-line { display:block; }
+.cg-request-response-time { white-space:nowrap; }
+@media (max-width:600px) {
+  .corporate-redesign .cg-request h2 { font-size:clamp(1.75rem,7.2vw,2.375rem); }
+}
