@@ -58,6 +58,7 @@ async function curlFetch(input, init = {}) {
   return new Response([101, 204, 205, 304].includes(status) ? null : rest, { status, headers });
 }
 const fetchImpl = process.env.MCP_CURL_FETCH === '1' ? curlFetch : globalThis.fetch;
+const guestMode = process.env.MCP_GUEST_MODE === '1';
 const clients = [];
 let checks = 0;
 function passed(label) { ++checks; console.log(`PASS ${label}`); }
@@ -80,8 +81,9 @@ try {
   assert.equal(client.getServerVersion()?.name, 'theobroma-customer-shop');
   passed('official SDK initialize');
   const tools = await client.listTools();
-  assert.deepEqual(tools.tools.map(tool => tool.name).sort(), ['get_product', 'search_products']);
-  passed('anonymous tool list contains public catalog only');
+  if (guestMode) { assert.equal(tools.tools.length, 10); assert(tools.tools.find(t => t.name === 'get_cart').inputSchema.properties.cart_key); }
+  else assert.deepEqual(tools.tools.map(tool => tool.name).sort(), ['get_product', 'search_products']);
+  passed(guestMode ? 'all shopping tools discoverable without login' : 'anonymous tool list contains public catalog only');
   const search = toolData(await client.callTool({ name: 'search_products', arguments: { limit: 1 } }));
   assert(Array.isArray(search.products));
   assert(search.products.length > 0, 'DEV catalog must contain at least one published product.');
@@ -89,11 +91,26 @@ try {
   const product = toolData(await client.callTool({ name: 'get_product', arguments: { product_id: search.products[0].product_id } }));
   assert.equal(product.product_id, search.products[0].product_id);
   passed('official SDK product read');
-  let unauthorized = false;
-  try { await client.callTool({ name: 'create_cart', arguments: {} }); }
-  catch (error) { unauthorized = error.name === 'UnauthorizedError' || error.code === 401 || /401|unauthorized/i.test(error.message); }
-  assert(unauthorized, 'Anonymous cart creation must require authorization.');
-  passed('anonymous cart access returns authorization challenge');
+  if (guestMode) {
+    const cart = toolData(await client.callTool({ name: 'create_cart', arguments: {} }));
+    assert.match(cart.cart_key, /^thm_[a-f0-9]{64}$/);
+    const own = toolData(await client.callTool({ name: 'get_cart', arguments: { cart_id: cart.cart_id, cart_key: cart.cart_key } }));
+    assert.equal(own.cart_id, cart.cart_id);
+    passed('no-auth guest creates and reads isolated cart');
+    const missing = await client.callTool({ name: 'get_cart', arguments: { cart_id: cart.cart_id } });
+    assert.equal(missing.isError, true);
+    passed('missing cart capability is a tool error without OAuth challenge');
+    if (process.env.MCP_GUEST_ARTIFACT) {
+      const { writeFile } = await import('node:fs/promises');
+      await writeFile(process.env.MCP_GUEST_ARTIFACT, JSON.stringify({ cart }), { mode: 0o600 });
+    }
+  } else {
+    let unauthorized = false;
+    try { await client.callTool({ name: 'create_cart', arguments: {} }); }
+    catch (error) { unauthorized = error.name === 'UnauthorizedError' || error.code === 401 || /401|unauthorized/i.test(error.message); }
+    assert(unauthorized, 'Anonymous cart creation must require authorization.');
+    passed('anonymous cart access returns authorization challenge');
+  }
 
   const metadata = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} };
   const modern = await fetchImpl(endpoint, {

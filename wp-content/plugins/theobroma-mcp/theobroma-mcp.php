@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Theobroma Customer MCP
  * Description: Покупательский MCP-сервер магазина: каталог, корзина, доставка и подтверждённые заказы. Только DEV.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.7
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 define('THEOBROMA_MCP_DIR', __DIR__);
-foreach (['Auth.php', 'Shop.php', 'Protocol.php', 'Admin.php', 'OAuth.php', 'Sandbox.php'] as $file) {
+foreach (['Auth.php', 'GuestAccess.php', 'Shop.php', 'Protocol.php', 'Admin.php', 'OAuth.php', 'Sandbox.php'] as $file) {
     if (is_file(__DIR__ . '/src/' . $file)) {
         require_once __DIR__ . '/src/' . $file;
     }

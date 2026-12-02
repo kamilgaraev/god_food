@@ -31,6 +31,7 @@ final class Admin
             if ($action === 'settings') {
                 $enabled = isset($_POST['enabled']) && defined('THEOBROMA_MCP_DEV') && THEOBROMA_MCP_DEV === true;
                 update_option(Auth::ENABLED, $enabled, false);
+                update_option(GuestAccess::OPTION, $enabled && isset($_POST['guest_checkout']), false);
                 $notice = $enabled ? 'MCP включён на DEV.' : 'MCP выключен.';
             } elseif ($action === 'issue' && Auth::enabled()) {
                 try {
@@ -47,7 +48,7 @@ final class Admin
         <div class="wrap">
             <h1>Theobroma MCP — DEV</h1>
             <p>Покупательский доступ к каталогу, отдельной корзине и собственным заказам. Это не административный доступ к WordPress.</p>
-            <p>Адрес сервера: <code><?php echo esc_html(home_url('/mcp')); ?></code>. OAuth: отдельное согласие покупателя, PKCE S256, ключ на 1 час. Секреты не помещайте в адрес URL или переписку.</p>
+            <p>Адрес сервера: <code><?php echo esc_html(set_url_scheme(home_url('/mcp'), 'https')); ?></code>. Гостевой режим: без входа, агент получает отдельный ключ корзины автоматически. OAuth остаётся дополнительным вариантом. Секреты не помещайте в адрес URL или переписку.</p>
             <?php if ($notice !== ''): ?><div class="notice notice-info"><p><?php echo esc_html($notice); ?></p></div><?php endif; ?>
             <?php if (!defined('THEOBROMA_MCP_DEV') || THEOBROMA_MCP_DEV !== true): ?>
                 <div class="notice notice-warning"><p>Для DEV требуется <code>define('THEOBROMA_MCP_DEV', true);</code> в конфигурации сервера. На production не включать.</p></div>
@@ -59,6 +60,7 @@ final class Admin
             <form method="post">
                 <?php wp_nonce_field('theobroma_mcp_admin'); ?><input type="hidden" name="mcp_action" value="settings">
                 <label><input type="checkbox" name="enabled" value="1" <?php checked(Auth::enabled()); ?>> Включить MCP на DEV</label>
+                <p><label><input type="checkbox" name="guest_checkout" value="1" <?php checked(GuestAccess::enabled()); ?>> Гостевое оформление без входа: агент автоматически получает отдельный ключ корзины</label></p>
                 <?php submit_button('Сохранить'); ?>
             </form>
             <?php if (Auth::enabled()): ?>
