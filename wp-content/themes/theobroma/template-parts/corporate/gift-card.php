@@ -6,8 +6,8 @@
                         <?php if ($gift['photo_note'] !== '') : ?><small class="cg-gift-photo-note">Фото — пример оформления</small><?php endif; ?>
                         <dl class="cg-gift-facts">
                             <div><dt>Вес шоколада</dt><dd><?php echo esc_html($gift['weight_label']); ?></dd></div>
-                            <div><dt>Минимальный тираж</dt><dd><?php echo $gift['minimum_qty'] !== null ? 'от ' . esc_html((string) $gift['minimum_qty']) . ' шт.' : 'По запросу'; ?></dd></div>
-                            <div><dt>Срок изготовления</dt><dd><?php echo $gift['lead_workdays'] !== null ? 'от ' . esc_html((string) $gift['lead_workdays']) . ' рабочих дней' : 'По запросу'; ?></dd></div>
+                            <div><dt>Тираж</dt><dd><?php echo $gift['minimum_qty'] !== null ? 'от ' . esc_html((string) $gift['minimum_qty']) . ' шт.' : 'По запросу'; ?></dd></div>
+                            <div><dt>Срок</dt><dd><?php echo $gift['lead_workdays'] !== null ? 'от ' . esc_html((string) $gift['lead_workdays']) . ' рабочих дней' : 'По запросу'; ?></dd></div>
                         </dl>
                         <a class="button" href="#corporate-request" data-cg-open="<?php echo esc_attr((string) $index); ?>">Рассчитать<span class="screen-reader-text"> набор «<?php echo esc_html($gift['name']); ?>»</span></a>
                     </div>
@@ -15,8 +15,8 @@
                         <dl class="cg-gift-facts cg-gift-facts--full">
                             <div class="cg-gift-fact-wide"><dt>Состав набора</dt><dd><?php echo esc_html($gift['contents']); ?></dd></div>
                             <div><dt>Вес шоколада</dt><dd><?php echo esc_html($gift['weight_label']); ?></dd></div>
-                            <div><dt>Минимальный тираж</dt><dd><?php echo $gift['minimum_qty'] !== null ? 'от ' . esc_html((string) $gift['minimum_qty']) . ' шт.' : 'Уточним при расчёте'; ?></dd></div>
-                            <div><dt>Срок изготовления</dt><dd><?php echo $gift['lead_workdays'] !== null ? 'от ' . esc_html((string) $gift['lead_workdays']) . ' рабочих дней' : 'Уточним при расчёте'; ?></dd></div>
+                            <div><dt>Тираж</dt><dd><?php echo $gift['minimum_qty'] !== null ? 'от ' . esc_html((string) $gift['minimum_qty']) . ' шт.' : 'Уточним при расчёте'; ?></dd></div>
+                            <div><dt>Срок</dt><dd><?php echo $gift['lead_workdays'] !== null ? 'от ' . esc_html((string) $gift['lead_workdays']) . ' рабочих дней' : 'Уточним при расчёте'; ?></dd></div>
                             <?php if ($gift['dimensions'] !== '') : ?><div><dt>Размер упаковки (Д × Ш × В)</dt><dd><?php echo esc_html($gift['dimensions']); ?></dd></div><?php endif; ?>
                             <div class="cg-gift-fact-wide"><dt>Брендирование</dt><dd><?php echo esc_html($gift['branding']); ?></dd></div>
                         </dl>
