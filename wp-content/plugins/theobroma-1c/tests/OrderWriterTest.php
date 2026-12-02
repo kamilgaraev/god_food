@@ -39,6 +39,19 @@ final class OrderWriterTest {
   $this->same('ТелефонРабочий',$phone->query($base.'/Контакт/Тип')->item(0)?->textContent);
  }
 
+ public function testUsesAccountingNameAndArticleWithoutReplacingStoreName(): void {
+  $line=new OrderLineData(new ProductIdentifiers('store-sku','','ГШФ5930','ГШЦФ5930_1'),'Витринное название','1','100.00','100.00','0.00','Горький шоколад 59% с фиником (30г)');
+  $fallback=new OrderLineData(new ProductIdentifiers('other-sku'),'Обычное название','1','100.00','100.00');
+  $order=new OrderExportData(1,'1','2026-12-02','00:00:00','RUB','200.00','processing',true,false,'','','','','','Карта','0.00','0.00',[$line,$fallback]);
+  $doc=new \DOMDocument();$doc->loadXML((new OrderWriter())->write([$order]),LIBXML_NONET);$x=new \DOMXPath($doc);
+  $items=$doc->getElementsByTagName('Товар');
+  $this->same('Горький шоколад 59% с фиником (30г)',$items->item(0)->getElementsByTagName('Наименование')->item(0)->textContent);
+  $this->same('ГШФ5930',$items->item(0)->getElementsByTagName('Ид')->item(0)->textContent);
+  $this->same('ГШФ5930',$items->item(0)->getElementsByTagName('Артикул')->item(0)->textContent);
+  $this->same('Обычное название',$items->item(1)->getElementsByTagName('Наименование')->item(0)->textContent);
+  $this->same('Витринное название',$line->name);
+ }
+
  private function contactsXml(string $email,string $phone): \DOMXPath {
   $order=new OrderExportData(548,'548','2026-10-29','14:06:25','RUB','297.00','processing',true,false,'','Тест & Покупатель',$email,$phone,'','Карта','0.00','0.00',[]);
   $document=new \DOMDocument();

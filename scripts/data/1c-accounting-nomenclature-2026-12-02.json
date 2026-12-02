@@ -1,0 +1,152 @@
+[
+  {
+    "sku": "theobroma-30-date-powder",
+    "article": "МШнКМ30",
+    "name": "Молочный шоколад без добавления сахара (30гр)",
+    "source_row": 3
+  },
+  {
+    "sku": "theobroma-30-goat",
+    "article": "МШнКозМ30",
+    "name": "Молочный шоколад без добавления сахара на козьем молоке (30гр)",
+    "source_row": 4
+  },
+  {
+    "sku": "theobroma-30-whole-hazelnut",
+    "article": "МШсФ30",
+    "name": "Молочный шоколад  без добавления сахара с фундуком (30г)",
+    "source_row": 5
+  },
+  {
+    "sku": "theobroma-30-hazelnut-raisin",
+    "article": "МШсФиИ30",
+    "name": "Молочный шоколад  без добавления сахара с фундуком и изюмом (30г)",
+    "source_row": 6
+  },
+  {
+    "sku": "theobroma-30-raspberry",
+    "article": "МШМ30",
+    "name": "Молочный шоколад  без добавления сахара с малиной (30гр)",
+    "source_row": 7
+  },
+  {
+    "sku": "theobroma-30-59-date",
+    "article": "ГШФ5930",
+    "name": "Горький шоколад 59% без добавления сахара с фиником (30г)",
+    "source_row": 8
+  },
+  {
+    "sku": "theobroma-30-59-cherry-almond",
+    "article": "ГШВИМ5930",
+    "name": "Горький шоколад 59% без добавления сахара с вишней и миндалем (30гр)",
+    "source_row": 9
+  },
+  {
+    "sku": "theobroma-30-59-cherry-buckwheat",
+    "article": "ГШВИЗГ5930",
+    "name": "Горький шоколад 59% без добавления сахара с вишней и зеленой гречкой (30гр)",
+    "source_row": 10
+  },
+  {
+    "sku": "theobroma-30-80",
+    "article": "ГШ8030",
+    "name": "Горький шоколад 80% (30г)",
+    "source_row": 11
+  },
+  {
+    "sku": "theobroma-30-70",
+    "article": "ГШ7030",
+    "name": "Горький шоколад 70% (30г)",
+    "source_row": 12
+  },
+  {
+    "sku": "theobroma-30-strawberry",
+    "article": "МШК30",
+    "name": "Молочный шоколад без добавления сахара с клубникой, 30 г",
+    "source_row": 13
+  },
+  {
+    "sku": "theobroma-100-80",
+    "article": "ГШ80100",
+    "name": "Горький шоколад 80% (100гр)",
+    "source_row": 14
+  },
+  {
+    "sku": "theobroma-200-80",
+    "article": "ГШ80200",
+    "name": "Горький шоколад 80% (200гр)",
+    "source_row": 15
+  },
+  {
+    "sku": "theobroma-100-68-coriander",
+    "article": "ГШ68100",
+    "name": "Горький шоколад 68% с кориандром (100гр)",
+    "source_row": 16
+  },
+  {
+    "sku": "theobroma-200-68-coriander",
+    "article": "ГШ68200",
+    "name": "Горький шоколад 68% с кориандром (200гр)",
+    "source_row": 17
+  },
+  {
+    "sku": "theobroma-100-65-cinnamon",
+    "article": "ГШ65100",
+    "name": "Горький шоколад 65% с корицей (100гр)",
+    "source_row": 18
+  },
+  {
+    "sku": "theobroma-200-65-cinnamon",
+    "article": "ГШ65200",
+    "name": "Горький шоколад 65% с корицей (200гр)",
+    "source_row": 19
+  },
+  {
+    "sku": "theobroma-100-70",
+    "article": "ГШ70100",
+    "name": "Горький шоколад 70% (100гр)",
+    "source_row": 20
+  },
+  {
+    "sku": "theobroma-200-70",
+    "article": "ГШ70200",
+    "name": "Горький шоколад 70% (200гр)",
+    "source_row": 21
+  },
+  {
+    "sku": "theobroma-100-goat",
+    "article": "МШнКМ100",
+    "name": "Молочный шоколад без добавления сахара на козьем молоке (100гр)",
+    "source_row": 22
+  },
+  {
+    "sku": "theobroma-200-goat",
+    "article": "МШнКМ200",
+    "name": "Молочный шоколад без добавления сахара на козьем молоке (200гр)",
+    "source_row": 23
+  },
+  {
+    "sku": "theobroma-100-cow",
+    "article": "МШнКОРМ100",
+    "name": "Молочный шоколад без добавления сахара (100гр) (Серийный учет)",
+    "source_row": 24
+  },
+  {
+    "sku": "theobroma-200-cow",
+    "article": "МШнКОРМ200",
+    "name": "Молочный шоколад без добавления сахара (200гр)",
+    "source_row": 25
+  },
+  {
+    "sku": "theobroma-cacao-100",
+    "article": "100132",
+    "name": "Какао-порошок натуральный (100г) (41)",
+    "source_row": 26
+  },
+  {
+    "sku": "theobroma-cacao-200",
+    "article": "100133",
+    "name": "Какао-порошок натуральный (200г) (41)",
+    "source_row": 27
+  }
+]
