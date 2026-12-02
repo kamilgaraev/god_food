@@ -78,7 +78,6 @@ $default_image_url = !empty($default_profile['image_url']) ? $default_profile['i
         </div>
     </div>
 
-    <?php if (function_exists('theobroma_videos_section')) { theobroma_videos_section('stories'); } ?>
 
     <section class="home-catalog" id="catalog" aria-labelledby="home-catalog-title">
         <div class="home-section-heading">

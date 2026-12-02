@@ -10,7 +10,7 @@ require_once __DIR__ . '/settings.php';
 require_once __DIR__ . '/admin.php';
 
 add_action('wp_enqueue_scripts', function () {
-    if (!is_front_page()) {
+    if (!is_front_page() && !is_page('recipes')) {
         return;
     }
     wp_enqueue_style('theobroma-videos', plugins_url('assets/videos.css', __FILE__), [], filemtime(__DIR__ . '/assets/videos.css'));
@@ -19,6 +19,9 @@ add_action('wp_enqueue_scripts', function () {
 });
 
 function theobroma_videos_section(string $kind): void {
+    if (($kind === 'stories' && !is_page('recipes')) || ($kind === 'reels' && !is_front_page())) {
+        return;
+    }
     $settings = theobroma_videos_settings();
     if (!isset($settings[$kind]) || !$settings[$kind]['enabled']) {
         return;
@@ -68,7 +71,7 @@ function theobroma_videos_section(string $kind): void {
 }
 
 add_action('wp_footer', function () {
-    if (!is_front_page()) {
+    if (!is_front_page() && !is_page('recipes')) {
         return;
     }
     ?>

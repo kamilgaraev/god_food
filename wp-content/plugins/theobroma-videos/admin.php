@@ -82,7 +82,7 @@ function theobroma_videos_admin(): void {
                 <section data-admin-panel="<?php echo esc_attr($kind); ?>" <?php echo $kind === 'stories' ? '' : 'hidden'; ?>>
                     <div class="tv-admin__section-settings">
                         <h2><?php echo esc_html($labels[$kind]); ?></h2>
-                        <p><?php echo $kind === 'stories' ? 'Круглые обложки перед каталогом на главной.' : 'Вертикальные карточки после каталога на главной.'; ?></p>
+                        <p><?php echo $kind === 'stories' ? 'Круглые обложки видео на странице рецептов.' : 'Вертикальные карточки после каталога на главной.'; ?></p>
                         <label class="tv-admin__toggle"><input type="checkbox" name="<?php echo esc_attr($prefix); ?>[enabled]" value="1" <?php checked($section['enabled']); ?>> Показывать блок на сайте</label>
                         <label>Заголовок блока<input type="text" name="<?php echo esc_attr($prefix); ?>[title]" value="<?php echo esc_attr($section['title']); ?>"></label>
                         <label>Описание блока<textarea rows="2" name="<?php echo esc_attr($prefix); ?>[description]"><?php echo esc_textarea($section['description']); ?></textarea></label>

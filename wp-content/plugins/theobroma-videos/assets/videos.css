@@ -8,7 +8,7 @@
 .theobroma-videos__arrows svg { display: block; width: 24px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .theobroma-videos__arrows button:hover { color: #987929; }
 .theobroma-videos__arrows button:disabled { opacity: .25; cursor: default; }
-.theobroma-videos__track { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #c9b68b transparent; padding: 4px 0 16px; }
+.theobroma-videos__track { display: flex; align-items:flex-start; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #c9b68b transparent; padding: 4px 0 16px; }
 .theobroma-videos__card { flex: 0 0 calc((100% - 4.5rem) / 4); min-width: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; scroll-snap-align: start; }
 .theobroma-videos__cover { position: relative; display: block; aspect-ratio: 9/16; border-radius: 16px; overflow: hidden; background: #e8ddd2; }
 .theobroma-videos__cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }

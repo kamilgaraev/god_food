@@ -3,6 +3,7 @@
         <nav class="recipes-breadcrumb" aria-label="Хлебные крошки"><a href="<?php echo esc_url(home_url('/')); ?>">Главная</a><span>/</span><strong>Фирменные рецепты</strong></nav>
         <h1><?php echo theobroma_seo_heading_markup('Рецепты с какао и шоколадом', 'Рецепты'); ?></h1>
         <p class="recipes-lead">Фирменные рецепты, которые помогут вам приготовить вкуснейший напиток<br>или выпечку на основе нашего какао-порошка</p>
+        <?php if (function_exists('theobroma_videos_section')) { theobroma_videos_section('stories'); } ?>
         <?php
         $recipes = new WP_Query(array(
             'post_type' => 'theobroma_recipe',
