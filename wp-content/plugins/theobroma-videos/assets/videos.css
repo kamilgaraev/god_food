@@ -105,3 +105,36 @@
     .theobroma-videos__cover img, .theobroma-player::backdrop, .theobroma-player__header, .theobroma-player__details, .theobroma-player video { transition: none; }
     .theobroma-player[open], .theobroma-player.is-closing, .theobroma-player__spinner { animation: none; }
 }
+
+/* Recipe stories sit inside an introduction, rather than a full home-page rail. */
+.recipes-page .recipes-intro { height:auto; min-height:0; padding-bottom:4rem; overflow:visible; }
+.recipes-page .theobroma-videos--stories { margin-block:2.25rem 2rem; }
+.recipes-page .theobroma-videos--stories .theobroma-videos__heading { justify-content:center; margin-bottom:1.5rem; }
+.recipes-page .theobroma-videos--stories h2 { font-size:clamp(1.75rem,2.6vw,2.25rem); text-align:center; }
+.recipes-page .theobroma-videos--stories .theobroma-videos__track { justify-content:center; }
+.recipes-page .theobroma-videos--stories .theobroma-videos__name { min-height:2.8em; }
+.recipes-page .recipe-grid { margin-top:2rem; }
+.recipes-page .recipe-card { height:auto; padding-bottom:1.75rem; display:flex; flex-direction:column; }
+.recipes-page .recipe-card h2 { height:auto; min-height:3.75rem; margin-bottom:1.25rem; display:flex; align-items:center; justify-content:center; }
+.recipes-page .recipe-image { width:100%; height:auto; aspect-ratio:300/167; flex-shrink:0; }
+@media (max-width:600px) {
+  .recipes-page .recipes-intro { padding-bottom:2.5rem; }
+  .recipes-page .theobroma-videos--stories { margin-block:1.75rem; }
+  .recipes-page .theobroma-videos--stories h2 { font-size:1.75rem; }
+  .recipes-page .theobroma-videos--stories .theobroma-videos__heading { margin-bottom:1rem; }
+}
+/* Replace the legacy absolute tablet/mobile cards with natural document flow. */
+.recipes-page .recipe-grid { width:min(calc(100% - 2.5rem),72.5rem); max-width:none; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.recipes-page .recipe-card { align-items:stretch; min-height:0; }
+.recipes-page .recipe-card h2,
+.recipes-page .recipe-card p,
+.recipes-page .recipe-card .recipe-image { position:static; inset:auto; width:100%; text-align:center; }
+.recipes-page .recipe-card h2 { order:1; flex-shrink:0; }
+.recipes-page .recipe-card .recipe-image { order:2; height:auto; aspect-ratio:300/167; margin:0; }
+.recipes-page .recipe-card p { order:3; }
+@media (min-width:601px) and (max-width:1100px) {
+  .recipes-page .recipe-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) {
+  .recipes-page .recipe-grid { grid-template-columns:minmax(0,1fr); }
+}
