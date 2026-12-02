@@ -86,8 +86,9 @@
   const cards = Array.from(root.querySelectorAll('[data-cg-gift]'));
   let opener = null;
   let chosenGift = '';
+  let pendingRequest = null;
 
-  function selectRequest(value) {
+  function selectRequest(value, smooth = true) {
     const select = form.querySelector('[name="custom[gift]"]');
     if (select && Array.from(select.options || []).some(option => option.value === value)) {
       select.value = value;
@@ -99,9 +100,9 @@
         message.dispatchEvent(new Event('input', { bubbles: true }));
       }
     }
-    document.getElementById('corporate-request').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     const field = form.querySelector('input:not([type="hidden"]):not([tabindex="-1"]):not([name="theobroma_website"]),select,textarea');
     if (field) field.focus({ preventScroll: true });
+    document.getElementById('corporate-request').scrollIntoView({ behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
   }
 
   root.querySelectorAll('[data-cg-open]').forEach(link => {
@@ -156,12 +157,18 @@
     dialog.addEventListener('click', event => { if (event.target === dialog && backdropPress) dialog.close(); });
     dialog.addEventListener('close', () => {
       document.documentElement.classList.remove('cg-dialog-open');
-      if (opener) opener.focus({ preventScroll: true });
+      if (pendingRequest !== null) {
+        const value = pendingRequest;
+        pendingRequest = null;
+        // Wait for the top layer and scroll lock to settle before moving the page.
+        requestAnimationFrame(() => requestAnimationFrame(() => selectRequest(value, false)));
+      } else if (opener) {
+        opener.focus({ preventScroll: true });
+      }
     });
     dialog.querySelector('[data-cg-order]').addEventListener('click', () => {
+      pendingRequest = chosenGift;
       dialog.close();
-      // Run after the native close event restores the original trigger focus.
-      requestAnimationFrame(() => selectRequest(chosenGift));
     });
   }
   root.querySelectorAll('[data-cg-request]').forEach(link => link.addEventListener('click', event => {
