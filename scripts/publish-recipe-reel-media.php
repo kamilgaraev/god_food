@@ -33,12 +33,12 @@ $settings['stories']['enabled']=true;
 $settings['stories']['title']='Готовим с Theobroma';
 $settings['stories']['description']='';
 $settings['stories']['items']=[
- $item('Вишнёвый пирог','recipes/recipe-cherry-tart.mp4','recipes/cherry-tart-cover.webp'),
- $item('Ароматный зимний кекс','recipes/recipe-winter-cake.mp4','recipes/winter-cake-cover.webp'),
+ $item('Вишнёвый пирог','recipes/recipe-cherry-tart-hq.mp4','recipes/cherry-tart-cover.webp'),
+ $item('Ароматный зимний кекс','recipes/recipe-winter-cake-hq.mp4','recipes/winter-cake-cover.webp'),
 ];
 $titles=['Мир Theobroma','Горький шоколад','Как рождается шоколад','Момент вкуса','Маленькое удовольствие','Шоколадная мечта','Маленькие открытия','Пробуем вместе','Шоколадная история'];
 $settings['reels']['enabled']=true;
 $settings['reels']['items']=[];
-foreach($titles as $i=>$title){$id=sprintf('reel-%02d',$i+1);$settings['reels']['items'][]=$item($title,'reels/'.$id.'.mp4','reels/'.$id.'.webp');}
+foreach($titles as $i=>$title){$id=sprintf('reel-%02d',$i+1);$settings['reels']['items'][]=$item($title,'reels/'.$id.'-hq.mp4','reels/'.$id.'-hq.webp');}
 update_option('theobroma_videos',theobroma_videos_sanitize($settings),false);
 echo wp_json_encode(['stories'=>count($settings['stories']['items']),'reels'=>count($settings['reels']['items'])])."\n";

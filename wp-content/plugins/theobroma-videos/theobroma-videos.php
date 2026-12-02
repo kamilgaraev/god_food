@@ -45,7 +45,7 @@ function theobroma_videos_section(string $kind): void {
         </div>
         <div class="theobroma-videos__track">
             <?php foreach ($items as $index => $item) :
-                $poster = $item['poster_id'] ? wp_get_attachment_image_url($item['poster_id'], 'large') : '';
+                $poster = $item['poster_id'] ? wp_get_attachment_image_url($item['poster_id'], 'full') : '';
                 $button = $item['button_enabled'] && $item['button_text'] && $item['button_url'];
                 ?>
                 <button type="button" class="theobroma-videos__card" data-video-open="<?php echo (int) $index; ?>"
