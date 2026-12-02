@@ -6,8 +6,8 @@ function theobroma_corporate_sections_defaults(): array {
     return array(
         'portfolio' => array(
             'enabled' => true,
-            'title' => 'Реальные корпоративные кейсы',
-            'title_accent' => 'кейсы',
+            'title' => 'Подарки с историей',
+            'title_accent' => 'историей',
             'intro' => 'Новогодние наборы и оформление для компаний.',
             'items' => array(
                 array('title' => 'ОКЕ инструменты', 'text' => 'Новогодние наборы. Разработка и согласование дизайна шуберов, печать и сборка наборов.', 'quantity' => '450 наборов', 'duration' => '14 дней', 'asset' => 'case-oke-newyear.jpeg', 'attachment_id' => 0, 'alt' => 'Новогодний набор для компании ОКЕ инструменты с брендированным шубером'),
