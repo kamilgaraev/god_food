@@ -81,7 +81,7 @@ final class Shop
         $items = ['type' => 'array', 'maxItems' => self::MAX_LINES, 'items' => $line];
         $customer = self::object(array_fill_keys(['first_name', 'last_name', 'phone', 'email'], $str()), ['first_name', 'last_name', 'phone', 'email']);
         $destination = self::object(array_fill_keys(['country', 'state', 'city', 'postcode', 'address', 'address_2'], $str()), ['country', 'city']);
-        $delivery = self::object(['provider' => ['type' => 'string', 'enum' => ['cdek', 'ozon', 'local_pickup']], 'kind' => ['type' => 'string', 'enum' => ['pickup', 'courier']], 'point_id' => $str(100), 'rate_id' => $str(100)], ['provider', 'kind']);
+        $delivery = self::object(['provider' => ['type' => 'string', 'enum' => ['cdek', 'ozon', 'local_pickup']], 'kind' => ['type' => 'string', 'enum' => ['pickup']], 'point_id' => $str(100), 'rate_id' => $str(100)], ['provider', 'kind']);
         $definitions = [
             ['search_products', 'Search the public published catalog; returned prices are current and may change before checkout.', ['query' => $str(100), 'page' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 1000], 'limit' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 30]], [], true],
             ['get_product', 'Read a public product and its available variation IDs. Choose a variation ID for variable products.', ['product_id' => $id], ['product_id'], true],
@@ -89,7 +89,7 @@ final class Shop
             ['update_cart', 'Replace all cart lines with this list; an empty list clears the cart. Invalidates any checkout quote.', ['cart_id' => $cart, 'items' => $items], ['cart_id', 'items'], false],
             ['get_cart', 'Read this credential’s cart, refreshing canonical product prices and availability.', ['cart_id' => $cart], ['cart_id'], true],
             ['get_delivery_options', 'List supported delivery providers, countries and online payment methods. A quote verifies actual destination availability.', [], [], true],
-            ['find_pickup_points', 'Find server-validated pickup points. For Ozon supply a map viewport. Results may be paginated with offset.', ['provider' => ['type' => 'string', 'enum' => ['cdek', 'ozon']], 'country' => $str(2), 'city' => $str(100), 'offset' => ['type' => 'integer', 'minimum' => 0, 'maximum' => 10000], 'left_bottom_lat' => ['type' => 'number', 'minimum' => -90, 'maximum' => 90], 'left_bottom_long' => ['type' => 'number', 'minimum' => -180, 'maximum' => 180], 'right_top_lat' => ['type' => 'number', 'minimum' => -90, 'maximum' => 90], 'right_top_long' => ['type' => 'number', 'minimum' => -180, 'maximum' => 180]], ['provider', 'country', 'city'], true],
+            ['find_pickup_points', 'Find nearest CDEK and Ozon pickup points by country, city and address; omit provider to compare both. Returns distance in meters (straight line). Show the nearest suitable pickup address for purchaser confirmation. Without address, supply provider and (for Ozon) map viewport.', ['provider' => ['type' => 'string', 'enum' => ['cdek', 'ozon']], 'country' => $str(2), 'city' => $str(100), 'address' => $str(200), 'limit' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 20], 'offset' => ['type' => 'integer', 'minimum' => 0, 'maximum' => 10000], 'left_bottom_lat' => ['type' => 'number', 'minimum' => -90, 'maximum' => 90], 'left_bottom_long' => ['type' => 'number', 'minimum' => -180, 'maximum' => 180], 'right_top_lat' => ['type' => 'number', 'minimum' => -90, 'maximum' => 90], 'right_top_long' => ['type' => 'number', 'minimum' => -180, 'maximum' => 180]], ['country', 'city'], true],
             ['quote_checkout', 'Calculate a server-priced checkout valid 15 minutes. Show the complete returned summary and terms/privacy links to the human and ask for explicit confirmation. No order or payment is created.', ['cart_id' => $cart, 'customer' => $customer, 'destination' => $destination, 'delivery' => $delivery, 'payment_method' => $str(100)], ['cart_id', 'customer', 'destination', 'delivery', 'payment_method'], false],
             ['confirm_checkout', 'Only after the human explicitly accepts this exact quote and the terms/privacy: create one pending guest WooCommerce order and return its native payment page. Never pays or creates a shipment. Repeating the same quote returns the same order.', ['cart_id' => $cart, 'quote_id' => $cart, 'confirmed' => ['type' => 'boolean', 'const' => true], 'terms_accepted' => ['type' => 'boolean', 'const' => true], 'privacy_accepted' => ['type' => 'boolean', 'const' => true]], ['cart_id', 'quote_id', 'confirmed', 'terms_accepted', 'privacy_accepted'], false],
             ['get_order_status', 'Read status of an order created from this cart by this credential. Never accepts an arbitrary order number.', ['cart_id' => $cart], ['cart_id'], true],
@@ -295,7 +295,7 @@ final class Shop
         if (class_exists('Cdek\\CdekApi') || ($settings['cdek_enabled'] ?? '') === 'yes') { $providers[] = ['provider' => 'cdek', 'kinds' => ['pickup']]; }
         $ozonSecret = defined('THEOBROMA_OZON_CLIENT_SECRET') ? (string)constant('THEOBROMA_OZON_CLIENT_SECRET') : (string)($settings['ozon_client_secret'] ?? '');
         $ozonId = defined('THEOBROMA_OZON_CLIENT_ID') ? (string)constant('THEOBROMA_OZON_CLIENT_ID') : (string)($settings['ozon_client_id'] ?? '');
-        if (trim($ozonId) !== '' && trim($ozonSecret) !== '') { $providers[] = ['provider' => 'ozon', 'kinds' => ['pickup', 'courier'], 'availability' => 'Available only for a cart whose every product has an Ozon SKU; a quote verifies eligibility and destination.']; }
+        if (trim($ozonId) !== '' && trim($ozonSecret) !== '') { $providers[] = ['provider' => 'ozon', 'kinds' => ['pickup'], 'availability' => 'Available only for a cart whose every product has an Ozon SKU; a quote verifies eligibility and destination.']; }
         return ['providers' => $providers, 'countries' => array_intersect_key(WC()->countries->get_shipping_countries(), WC()->countries->get_allowed_countries()), 'payment_methods' => array_values(array_map(static fn($g): array => ['id' => $g->id, 'title' => self::text($g->get_title())], $this->gateways(false))), 'unsupported' => ['coupons', 'loyalty_redemption', 'cash_on_delivery', 'saved_payment_methods', 'subscriptions'], 'terms_url' => self::termsUrl(), 'privacy_url' => self::privacyUrl()];
     }
 
@@ -315,7 +315,27 @@ final class Shop
     private function points(array $args): array
     {
         $country = strtoupper(trim($args['country']));
-        if (!isset(WC()->countries->get_shipping_countries()[$country]) || trim($args['city']) === '') { self::fail('Выберите доступную страну и город доставки.'); }
+        if (!isset(WC()->countries->get_shipping_countries()[$country]) || !isset(WC()->countries->get_allowed_countries()[$country]) || trim($args['city']) === '') { self::fail('Выберите доступную страну и город доставки.'); }
+        $args['country'] = $country;
+        $providers = array_values(array_intersect(['cdek','ozon'], array_column($this->deliveryOptions()['providers'], 'provider')));
+        if (trim($args['address'] ?? '') !== '') {
+            return PickupSearch::find($args, $providers, function(array $input): array {
+                $request = new \WP_REST_Request('GET');
+                $request->set_query_params(['country'=>$input['country'], 'query'=>$input['city'].', '.$input['address'], 'type'=>'address']);
+                $response = (new DeliveryCheckoutController())->suggestions($request);
+                if (is_wp_error($response)) { self::fail('Поиск адреса временно недоступен. Повторите позже.'); }
+                return PickupSearch::selectAddress($input, (array)($response->get_data()['suggestions'] ?? []));
+            }, fn(string $provider, array $viewport): array => $this->loadPoints(array_merge($args, $viewport, ['provider'=>$provider])));
+        }
+        if (!isset($args['provider']) || !in_array($args['provider'], $providers, true)) { self::fail('Укажите адрес для поиска ближайших ПВЗ или доступную службу доставки.'); }
+        $points = $this->loadPoints($args);
+        $offset = $args['offset'] ?? 0;
+        return ['provider'=>$args['provider'], 'points'=>array_slice($points,$offset,100), 'total'=>count($points), 'next_offset'=>count($points)>$offset+100 ? $offset+100 : null];
+    }
+
+    private function loadPoints(array $args): array
+    {
+        $country = $args['country'];
         try {
             if ($args['provider'] === 'cdek' && class_exists('Cdek\\CdekApi') && !(class_exists(Sandbox::class) && Sandbox::active())) {
                 $api = new \Cdek\CdekApi();
@@ -337,8 +357,7 @@ final class Shop
                 $points = array_map(fn(array $p): array => $this->safePoint($p), $points);
             }
         } catch (\Throwable) { self::fail('Пункты выдачи временно недоступны. Проверьте город и службу доставки.'); }
-        $offset = $args['offset'] ?? 0;
-        return ['provider' => $args['provider'], 'points' => array_slice($points, $offset, 100), 'total' => count($points), 'next_offset' => count($points) > $offset + 100 ? $offset + 100 : null];
+        return $points;
     }
 
     private function officialPoint(array $p): array
@@ -360,7 +379,7 @@ final class Shop
         $destination['country'] = strtoupper($destination['country']);
         if (!isset(WC()->countries->get_shipping_countries()[$destination['country']]) || !isset(WC()->countries->get_allowed_countries()[$destination['country']]) || trim($destination['city']) === '') { self::fail('Выберите доступную страну и город доставки.'); }
         $delivery = $args['delivery'];
-        if ($delivery['kind'] === 'courier' && (trim($destination['address']) === '' || trim($destination['postcode']) === '')) { self::fail('Для курьера укажите адрес и почтовый индекс.'); }
+        if ($delivery['kind'] !== 'pickup') { self::fail('Доставка доступна только до ПВЗ. Выберите ближайший пункт через find_pickup_points.'); }
         if ($delivery['provider'] === 'local_pickup' && $delivery['kind'] !== 'pickup') { self::fail('Самовывоз доступен только в режиме pickup.'); }
         if ($delivery['provider'] !== 'local_pickup' && $delivery['kind'] === 'pickup' && empty($delivery['point_id'])) { self::fail('Выберите пункт выдачи.'); }
         return ['customer' => $customer, 'destination' => $destination, 'delivery' => $delivery, 'payment_method' => $args['payment_method']];
@@ -520,6 +539,7 @@ final class Shop
         $quote = $state['quote'];
         if (!is_array($quote) || !hash_equals((string) $quote['id'], $args['quote_id']) || $quote['expires'] < time() || $quote['revision'] !== $state['revision']) { self::fail('Расчёт истёк или корзина изменилась. Выполните новый расчёт и подтвердите его.'); }
         $input = $quote['input'];
+        if (($input['delivery']['kind'] ?? '') !== 'pickup') { self::fail('Доставка доступна только до ПВЗ. Получите новый расчёт с пунктом выдачи.'); }
         $this->setCustomer($input);
         foreach ($quote['session'] as $name => $value) { WC()->session->set($name, maybe_unserialize($value)); }
         $delivery = $this->prepareDelivery($input, false);
