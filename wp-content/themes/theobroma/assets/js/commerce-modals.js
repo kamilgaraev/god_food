@@ -537,7 +537,9 @@
             return;
         }
 
-        if (modal.dataset.commerceType === 'cart' && modal.contains(event.target) && !event.target.closest('.commerce-modal-content')) {
+        // A disabled/updating checkout can pass a tap to its panel. Only the
+        // actual outside backdrop (or the explicit close control above) closes it.
+        if (modal.dataset.commerceType === 'cart' && event.target === modal) {
             event.preventDefault();
             closeModal();
             return;
@@ -627,7 +629,9 @@
             return;
         }
 
-        if (event.key === 'Escape' && !modal.hidden) {
+        // Native delivery dialogs own Escape and focus until they close.
+        const nestedDialog = panel.querySelector('dialog[open]');
+        if (event.key === 'Escape' && !modal.hidden && !nestedDialog) {
             closeModal();
         }
         if (event.key === 'Tab' && imageLightbox && !imageLightbox.hidden) {
@@ -635,7 +639,7 @@
             imageLightbox.querySelector('.product-image-lightbox-close').focus({ preventScroll: true });
             return;
         }
-        if (event.key !== 'Tab' || modal.hidden) {
+        if (event.key !== 'Tab' || modal.hidden || nestedDialog) {
             return;
         }
         const focusable = Array.from(panel.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter((element) => element.getClientRects().length);
