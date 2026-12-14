@@ -22,3 +22,11 @@
     text-align:center;
     white-space:nowrap;
 }
+
+/* WooCommerce's float clearfix becomes an empty grid item in CSS Grid.
+   Both specificity and content must override the plugin's later stylesheet. */
+body .catalog-page ul.products.home-product-grid::before,
+body .catalog-page ul.products.home-product-grid::after {
+    content:none;
+    display:none;
+}
