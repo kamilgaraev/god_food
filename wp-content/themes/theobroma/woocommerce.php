@@ -3,6 +3,9 @@ if (function_exists('is_product') && is_product()) {
     require get_template_directory() . '/woocommerce/single-product.php';
     return;
 }
+if (is_shop() || is_product_category()) {
+    wp_enqueue_style('theobroma-catalog-categories', get_template_directory_uri() . '/assets/css/catalog-categories.css', array('theobroma-home-redesign'), (string) filemtime(get_template_directory() . '/assets/css/catalog-categories.css'));
+}
 get_header();
 $is_catalog = function_exists('is_shop') && (is_shop() || is_product_category());
 $catalog_categories = $is_catalog ? theobroma_catalog_categories() : array();
@@ -24,7 +27,7 @@ $cacao_percentage = $is_catalog ? theobroma_requested_cacao_percentage() : null;
     <?php if ($is_catalog) : ?>
         <nav class="catalog-breadcrumb" aria-label="Хлебные крошки"><a href="<?php echo esc_url(home_url('/')); ?>">Главная</a><span>/</span><strong>Продукция Пища богов</strong></nav>
         <h1 class="catalog-title"><?php echo esc_html(theobroma_seo_heading('Продукция Пища богов')); ?></h1>
-        <nav class="catalog-filters" aria-label="Категории товаров">
+        <nav class="catalog-filters<?php echo count($catalog_categories) > 5 ? ' catalog-filters-expanded' : ''; ?>" aria-label="Категории товаров">
             <?php foreach ($catalog_categories as $catalog_category) :
                 $category_slug = $catalog_category->slug;
                 $is_active = $catalog_group === $category_slug;

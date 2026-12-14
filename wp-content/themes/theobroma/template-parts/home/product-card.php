@@ -73,7 +73,7 @@ if ($can_add) {
 if ($is_in_cart) {
     $button_classes[] = 'is-in-cart';
 }
-$button_text = $is_in_cart ? 'В корзине' : ($can_add ? 'В корзину' : 'Подробнее');
+$button_text = !$product->is_in_stock() ? 'Нет в наличии' : ($is_in_cart ? 'В корзине' : ($can_add ? 'В корзину' : 'Подробнее'));
 $button_args = apply_filters('woocommerce_loop_add_to_cart_args', array(
     'quantity' => 1,
     'class' => implode(' ', $button_classes),
