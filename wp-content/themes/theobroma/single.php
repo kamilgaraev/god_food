@@ -13,18 +13,19 @@ get_header();
 <main class="media-article-page">
 <article class="media-article">
     <nav class="media-article-breadcrumb" aria-label="Хлебные крошки">
-        <a href="<?php echo esc_url(home_url('/')); ?>">Главная</a><span aria-hidden="true">/</span><a href="<?php echo esc_url(theobroma_page_url('Медиа')); ?>">Медиа</a><span aria-hidden="true">/</span><strong aria-current="page">Статья</strong>
+        <a href="<?php echo esc_url(home_url('/')); ?>">Главная</a><span aria-hidden="true">/</span><a href="<?php echo esc_url(theobroma_page_url('Медиа')); ?>">Медиа о нас</a><span aria-hidden="true">/</span><strong aria-current="page">Статья</strong>
     </nav>
     <header class="media-article-hero">
-        <h1 style="overflow-wrap: anywhere; hyphens: auto;"><?php the_title(); ?></h1>
+        <h1><?php the_title(); ?></h1>
         <div class="media-article-meta">
             <time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date('d.m.Y')); ?></time>
-            <span aria-hidden="true"></span>
+            <?php $media_publisher = (string) get_post_meta(get_the_ID(), '_theobroma_media_publisher', true); ?>
+            <?php if ($media_publisher !== '') : ?><span class="media-article-publisher"><?php echo esc_html($media_publisher); ?></span><?php endif; ?>
             <a href="<?php echo esc_url(theobroma_page_url('Медиа')); ?>">Все материалы</a>
         </div>
     </header>
     <?php if (has_post_thumbnail()) : ?>
-        <figure class="media-article-cover"><?php the_post_thumbnail('full', array('loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'sizes' => '(max-width: 1199px) 100vw, 1160px', 'alt' => get_post_meta(get_post_thumbnail_id(), '_wp_attachment_image_alt', true) ?: get_the_title())); ?></figure>
+        <figure class="media-article-cover"><?php the_post_thumbnail('large', array('loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'sizes' => '(max-width: 1199px) 100vw, 1160px', 'alt' => get_post_meta(get_post_thumbnail_id(), '_wp_attachment_image_alt', true) ?: get_the_title())); ?></figure>
     <?php endif; ?>
     <div class="media-article-copy"><?php echo wp_kses_post(get_the_content()); ?></div>
     <?php if ($article_link !== '') : ?>
@@ -45,16 +46,10 @@ get_header();
     <?php endif; ?>
     <?php if ($related_articles) : ?>
         <section class="media-article-related" aria-labelledby="media-article-related-title">
-            <h2 id="media-article-related-title">Похожие статьи</h2>
+            <h2 id="media-article-related-title">Ещё в медиа</h2>
             <div class="media-article-related-grid">
                 <?php foreach ($related_articles as $related_article) : ?>
-                    <article>
-                        <a class="media-article-related-image" href="<?php echo esc_url(get_permalink($related_article)); ?>" aria-label="<?php echo esc_attr(sprintf('Открыть статью: %s', get_the_title($related_article))); ?>">
-                            <?php echo get_the_post_thumbnail($related_article, 'theobroma-media-card', array('loading' => 'lazy', 'decoding' => 'async')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-                        </a>
-                        <h3><a href="<?php echo esc_url(get_permalink($related_article)); ?>"><?php echo esc_html(get_the_title($related_article)); ?></a></h3>
-                        <time datetime="<?php echo esc_attr(get_the_date('c', $related_article)); ?>"><?php echo esc_html(get_the_date('d.m.Y', $related_article)); ?></time>
-                    </article>
+                    <?php get_template_part('template-parts/media/card', null, array('post' => $related_article)); ?>
                 <?php endforeach; ?>
             </div>
         </section>

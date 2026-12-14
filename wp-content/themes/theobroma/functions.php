@@ -26,6 +26,17 @@ function theobroma_design_system_assets(): void {
 }
 add_action('wp_enqueue_scripts', 'theobroma_design_system_assets', 100);
 
+/** Media shares the storefront tokens, with flow layout for long article titles. */
+function theobroma_media_assets(): void {
+    if (!is_page('media') && !(is_single() && has_category('media'))) {
+        return;
+    }
+    $path = get_template_directory() . '/assets/css/media.css';
+    wp_enqueue_style('theobroma-media', get_template_directory_uri() . '/assets/css/media.css', array('theobroma-design-system'), (string) filemtime($path));
+}
+add_action('wp_enqueue_scripts', 'theobroma_media_assets', 110);
+
+
 
 function theobroma_setup(): void {
     add_theme_support('title-tag');
