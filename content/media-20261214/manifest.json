@@ -1,0 +1,95 @@
+{
+  "source_document": "СМИ.docx",
+  "source_sha256": "1c4bb41e06472a47b08da7ff83e9eac64916f2bdb70a5a2b921e4584f4c2f8b1",
+  "articles": [
+    {
+      "key": "kak-vybirat-sladkie-podarki-k-novomu-godu",
+      "publisher": "Рамблер",
+      "date": "2026-11-19 12:00:00",
+      "title": "Как правильно выбирать сладкие подарки к Новому году",
+      "image": "images/kak-vybirat-sladkie-podarki-k-novomu-godu.jpg",
+      "sha256": "e9761fc31192e8c2c2c0a2ae3f02c05fff5382d3a6f323c68dc43e9750ce3192",
+      "alt": "Шоколад и подарочная лента",
+      "description": "Дмитрий Гаранин, генеральный директор шоколадной фабрики Theobroma «Пища Богов», рассказывает, как выбирать шоколадные подарки заранее, на что обращать внимание при покупке и как сохранить вкус шоколада до праздников.",
+      "source_url": "https://www.rambler.ru/dom/kuhnya/57436593-kak-zakupat-sladkie-podarki-k-novomu-godu-sroki-hraneniya-i-riski-rasprodazh/"
+    },
+    {
+      "key": "molochnyy-shokolad-s-klubnikoy-na-finikovoy-pudre",
+      "publisher": "Crispy News",
+      "date": "2026-09-30 12:00:00",
+      "title": "Theobroma представила молочный шоколад с клубникой на финиковой пудре",
+      "image": "images/molochnyy-shokolad-s-klubnikoy-na-finikovoy-pudre.jpg",
+      "sha256": "9f27b41cdca58f45d5647bc1ebc3bc2bf162ce9dd948c783923822cb3f148d59",
+      "alt": "Молочный шоколад Theobroma с клубникой",
+      "description": "Нежный молочный шоколад с содержанием какао 43% и натуральной сушёной клубникой. Вместо белого сахара в рецептуре используется финиковая пудра.",
+      "source_url": "https://crispy.news/2026/09/30/busines/shokolad-s-klubnikoj-na-finikovoj-pudre-vypustila-pishha-bogov/"
+    },
+    {
+      "key": "ot-perekusa-k-desertu-rynok-shokolada",
+      "publisher": "Журнал «Компания»",
+      "date": "2026-09-27 12:00:00",
+      "title": "От перекуса к десерту: как меняется российский рынок шоколада",
+      "image": "images/ot-perekusa-k-desertu-rynok-shokolada.jpg",
+      "sha256": "e197e8c0860ae1be32a5c650be474d2f2b65c49aa1890893d49d2483e62300e3",
+      "alt": "Колотый шоколад и какао-бобы",
+      "description": "В авторской колонке Дмитрий Гаранин, сооснователь и генеральный директор Theobroma «Пища Богов», рассказывает, как меняются шоколадная индустрия, покупательские привычки и подход к качеству продукта.",
+      "source_url": "https://ko.ru/articles/ot-perekusa-k-desertu-kak-menyaetsya-rossiyskiy-rynok-shokolada/"
+    },
+    {
+      "key": "pochemu-osenyu-vybirayut-shokolad",
+      "publisher": "Рамблер / Газета.Ru",
+      "date": "2026-09-19 12:00:00",
+      "title": "Почему осенью мы чаще выбираем шоколад",
+      "image": "images/pochemu-osenyu-vybirayut-shokolad.jpg",
+      "sha256": "c88b3ce94aa33b17046363266a1184305126a078c6afb5e107581cbe92ce22f5",
+      "alt": "Какао и колотый шоколад",
+      "description": "Как смена сезона влияет на вкусовые предпочтения и почему с наступлением холодов растёт интерес к тёмному шоколаду, орехам и пряным сочетаниям — рассказывает основатель Theobroma Дмитрий Гаранин.",
+      "source_url": "https://woman.rambler.ru/cooking/57094731-ekspert-garanin-osenyu-rossiyane-chasche-pokupayut-plitki-shokolada/"
+    },
+    {
+      "key": "investitsii-v-razvitie-proizvodstva-theobroma",
+      "publisher": "Журнал «Компания»",
+      "date": "2026-09-04 12:00:00",
+      "title": "Theobroma инвестировала более 50 млн рублей в развитие производства",
+      "image": "images/investitsii-v-razvitie-proizvodstva-theobroma.jpg",
+      "sha256": "29d183cf5c2bf414a89a3176dcb72393eb3ffe50222f77a107a7a23e49d445d8",
+      "alt": "Фото колотого шоколада Theobroma — иллюстрация новости о производстве",
+      "description": "Шоколадная фабрика Theobroma «Пища Богов» завершила проект расширения производства. Новое оборудование, собственная лаборатория и увеличение производственных площадей открывают новые возможности для развития бренда.",
+      "source_url": "https://ko.ru/news/proizvoditel-shokolada-vlozhil-bolee-50-mln-rubley-v-razvitie-proizvodstva/"
+    },
+    {
+      "key": "theobroma-proizvodstvo-8-tonn",
+      "publisher": "Sfera.fm",
+      "date": "2026-09-01 12:00:00",
+      "title": "Theobroma увеличила производство шоколада до 8 тонн в месяц",
+      "image": "images/theobroma-proizvodstvo-8-tonn.jpg",
+      "sha256": "7170ef0ea027d4ee570f9547a969a962571681846c05167fbd004244b3026cc0",
+      "alt": "Продукция Theobroma — иллюстрация новости о производстве",
+      "description": "Рост интереса к натуральному шоколаду с понятным составом стал стимулом для расширения фабрики Theobroma. Ежемесячный выпуск вырос почти в 18 раз, при этом часть операций по-прежнему выполняется вручную.",
+      "source_url": "https://sfera.fm/news/konditerskaya/moskovskii-proizvoditel-shokolada-uvelichil-moshchnosti-v-18-raz"
+    },
+    {
+      "key": "naturalnyy-shokolad-dlya-tseniteley",
+      "publisher": "АгроXXI",
+      "date": "2026-08-20 12:00:00",
+      "title": "Почему натуральный шоколад в России становится продуктом для ценителей",
+      "image": "images/naturalnyy-shokolad-dlya-tseniteley.jpg",
+      "sha256": "c5d4b1e5dc6f314069a477fef607ebe761683c1a580e32e289bc5f92912d2d90",
+      "alt": "Драже Theobroma — крупный план",
+      "description": "Из чего создаётся настоящий шоколад, что определяет его стоимость и как правильно читать состав? Дмитрий Гаранин раскрывает особенности производства натурального шоколада и объясняет изменения на рынке какао.",
+      "source_url": "https://www.agroxxi.ru/stati/pochemu-naturalnyi-shokolad-v-rossii-stanovitsja-produktom-dlja-cenitelei.html",
+      "alternate_url": "https://sweetinfo.ru/news/naturalniy-shokolad-v-rossii-pochemu-on-507354"
+    },
+    {
+      "key": "shokolad-kak-iskusstvo-vkusa",
+      "publisher": "Журнал YES!",
+      "date": "2026-08-06 12:00:00",
+      "title": "Шоколад как искусство вкуса: от сладости к гастрономическому впечатлению",
+      "image": "images/shokolad-kak-iskusstvo-vkusa.jpg",
+      "sha256": "fe654a70b9a9de21d3bce78358fccd7a88072ef6ddc33dbc37f6748c447aada4",
+      "alt": "Шоколад и вишня",
+      "description": "Современная культура потребления шоколада меняется: на первый план выходят натуральные ингредиенты, богатство вкуса и необычные текстуры. Дмитрий Гаранин рассказывает об особенностях технологии создания шоколада Theobroma.",
+      "source_url": "https://yesmagazine.ru/restaurants/lyubiteli-shokolada-stali-otkazyvatsya-ot-sladosti-v-polzu-vkusa"
+    }
+  ]
+}
