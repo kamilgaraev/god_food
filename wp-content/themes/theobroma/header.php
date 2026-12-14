@@ -27,6 +27,7 @@ $cart_count = function_exists('WC') && WC()->cart ? WC()->cart->get_cart_content
             <a href="<?php echo esc_url(theobroma_page_url('Рецепты')); ?>">Рецепты</a>
             <a class="header-where" href="<?php echo esc_url(theobroma_page_url('Где купить')); ?>">Где купить</a>
             <a href="<?php echo esc_url(theobroma_page_url('Сотрудничество')); ?>">Сотрудничество</a>
+            <a href="<?php echo esc_url(theobroma_page_url('Медиа')); ?>">Медиа о нас</a>
         </div>
         <a class="brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Theobroma — Пища Богов, на главную">
             <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/logo.svg'); ?>" width="252" height="106" decoding="async" fetchpriority="high" alt="Theobroma — Пища Богов">
@@ -60,6 +61,7 @@ $cart_count = function_exists('WC') && WC()->cart ? WC()->cart->get_cart_content
             <li><a href="<?php echo esc_url($shop_url); ?>">Каталог</a></li>
             <li><a href="<?php echo esc_url(theobroma_page_url('Рецепты')); ?>">Рецепты</a></li>
             <li><a href="<?php echo esc_url(theobroma_page_url('Сотрудничество')); ?>">Сотрудничество</a></li>
+            <li><a href="<?php echo esc_url(theobroma_page_url('Медиа')); ?>">Медиа о нас</a></li>
         </ul>
         <p class="mobile-menu-label">Покупателям</p>
         <ul>
