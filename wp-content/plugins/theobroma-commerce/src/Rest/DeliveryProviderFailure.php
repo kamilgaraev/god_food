@@ -25,6 +25,14 @@ final class DeliveryProviderFailure
 
     private static function build(string $provider, \Throwable $exception, string $operation): self
     {
+        if ($operation === 'quote' && $exception instanceof \Theobroma\Commerce\Shipping\MissingProductWeight) {
+            return new self(
+                sprintf('Не удалось рассчитать доставку для товара: %s. Свяжитесь с нами — поможем оформить заказ.', $exception->productName()),
+                ['source' => 'theobroma-delivery', 'provider' => $provider, 'operation' => $operation,
+                    'status' => 0, 'exception' => $exception::class, 'error' => $exception->getMessage(),
+                    'product_id' => $exception->productId(), 'reason' => 'missing_product_weight', 'provider_context' => []]
+            );
+        }
         $providerName = $provider === 'ozon' ? 'Ozon' : ($provider === 'cdek' ? 'СДЭК' : 'службой доставки');
         $status = $exception instanceof ProviderException ? $exception->statusCode() : 0;
         $providerContext = $exception instanceof ProviderException ? $exception->context() : [];
