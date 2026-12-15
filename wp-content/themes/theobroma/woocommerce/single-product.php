@@ -55,6 +55,7 @@ if (!$main_image_url) {
     $main_image_id = (int) ($product_image_ids[0] ?? 0);
     $main_image_url = $product_image_ids[0] ? wp_get_original_image_url($product_image_ids[0]) : wc_placeholder_img_src('full');
 }
+$product_videos = theobroma_product_videos($product->get_id());
 $shop_url = wc_get_page_permalink('shop');
 get_header();
 ?>
@@ -64,7 +65,7 @@ get_header();
     <a class="product-detail-back" href="<?php echo esc_url($shop_url); ?>">← Назад</a>
     <a class="product-detail-close" href="<?php echo esc_url($shop_url); ?>" aria-label="Закрыть"></a>
     <section class="product-detail-hero">
-        <div class="product-detail-gallery">
+        <div class="product-detail-gallery<?php echo $product_videos ? ' has-video' : ''; ?>">
             <figure class="product-detail-image">
                 <button class="product-detail-zoom-trigger" type="button" data-product-image-zoom aria-label="<?php echo esc_attr(sprintf('Увеличить изображение товара «%s»', $product->get_name())); ?>">
                     <?php if ($main_image_id) : ?>
@@ -73,13 +74,27 @@ get_header();
                         <img data-product-main-image data-product-original-image="<?php echo esc_url($main_image_url ?: wc_placeholder_img_src('full')); ?>" src="<?php echo esc_url($main_image_url ?: wc_placeholder_img_src('full')); ?>" width="560" height="745" decoding="async" fetchpriority="high" alt="<?php echo esc_attr($product->get_name()); ?>">
                     <?php endif; ?>
                 </button>
+                <?php if ($product_videos) : ?>
+                    <video data-product-video controls playsinline preload="none" hidden aria-label="<?php echo esc_attr('Видео товара: ' . $product->get_name()); ?>"></video>
+                    <div class="product-video-state" data-product-video-state role="status" hidden></div>
+                    <button class="product-video-retry" type="button" data-product-video-retry hidden>Повторить загрузку</button>
+                <?php endif; ?>
             </figure>
-            <?php if (count($product_image_ids) > 1) : ?>
+            <?php if (count($product_image_ids) > 1 || $product_videos) : ?>
                 <div class="product-detail-thumbnails" aria-label="Галерея товара">
                     <?php foreach (array_slice($product_image_ids, 0, 9) as $image_index => $image_id) : ?>
                         <?php $full_image_url = $image_index === 0 ? $main_image_url : ($image_id ? wp_get_original_image_url($image_id) : wc_placeholder_img_src('full')); ?>
                         <button class="<?php echo $image_index === 0 ? 'is-active' : ''; ?>" type="button" data-product-gallery-image="<?php echo esc_url($full_image_url ?: wc_placeholder_img_src('full')); ?>" aria-label="Показать изображение <?php echo esc_attr((string) ($image_index + 1)); ?>">
                             <?php echo wp_get_attachment_image($image_id, 'theobroma-product-card', false, array('loading' => 'eager', 'sizes' => '96px', 'alt' => '')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                        </button>
+                    <?php endforeach; ?>
+                    <?php foreach ($product_videos as $video_index => $video) :
+                        $poster_id = $video['poster_id'] ?: $main_image_id;
+                        $poster_url = $poster_id ? wp_get_attachment_image_url($poster_id, 'large') : $main_image_url;
+                    ?>
+                        <button type="button" data-product-gallery-video="<?php echo esc_url(wp_get_attachment_url($video['video_id'])); ?>" data-product-video-poster="<?php echo esc_url($poster_url ?: ''); ?>" aria-label="<?php echo esc_attr('Смотреть видео ' . ($video_index + 1)); ?>" aria-pressed="false">
+                            <?php if ($poster_id) { echo wp_get_attachment_image($poster_id, 'thumbnail', false, array('loading' => 'lazy', 'alt' => '')); } ?>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z" fill="currentColor"/></svg>
                         </button>
                     <?php endforeach; ?>
                 </div>

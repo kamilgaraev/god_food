@@ -1,0 +1,16 @@
+/* Video slots reuse the image frame and never crop the product film. */
+body .product-detail-gallery.has-video .product-detail-image { position:relative; }
+body .product-detail-gallery [data-product-video] { display:block; width:100%; height:100%; object-fit:contain; background:#171511; }
+body .product-detail-gallery :is([data-product-video],[data-product-image-zoom],[data-product-video-state],[data-product-video-retry])[hidden] { display:none !important; }
+body .product-detail-gallery.has-video .product-detail-thumbnails { display:flex; gap:8px; overflow-x:auto; padding:2px 0 6px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; }
+body .product-detail-gallery.has-video .product-detail-thumbnails button { flex:0 0 64px; width:64px; height:64px; position:relative; scroll-snap-align:start; border-radius:4px; }
+body [data-product-gallery-video] svg { position:absolute; inset:50% auto auto 50%; width:28px; height:28px; transform:translate(-50%,-50%); border-radius:50%; background:rgba(23,21,17,.75); color:#fff; }
+body .product-video-state { position:absolute; z-index:2; left:16px; right:16px; top:40%; padding:12px; border-radius:8px; background:rgba(23,21,17,.88); color:#fff; text-align:center; font:400 14px/1.5 var(--ds-text); pointer-events:none; }
+body .product-video-state:not(.is-error)::before { content:''; display:block; width:24px; height:24px; margin:0 auto 8px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:product-video-loading .8s linear infinite; }
+body .product-video-retry { position:absolute; z-index:3; left:16px; right:16px; top:60%; width:calc(100% - 32px); padding:12px; border:1px solid #b0903d; border-radius:24px; color:#fff; background:#96782f; font:400 14px/1.4 var(--ds-text); cursor:pointer; }
+@keyframes product-video-loading { to { transform:rotate(360deg); } }
+@media (max-width:600px) { body .product-detail-gallery.has-video .product-detail-thumbnails button { flex-basis:56px; width:56px; height:56px; } }
+@media (prefers-reduced-motion:reduce) { body .product-video-state::before { animation:none; } }
+
+/* Keep the favorite action clear of native mobile video controls. */
+body .product-detail-page.is-video-active .product-detail-favorite { position:static; transform:none; }

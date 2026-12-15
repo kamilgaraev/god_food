@@ -49,3 +49,9 @@ ExpiresByType image/svg+xml "access plus 1 year"
 ExpiresByType image/webp "access plus 1 year"
 ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
+
+# Product gallery video uploads; keep form overhead above the per-file limit.
+<IfModule php_module>
+php_value upload_max_filesize 64M
+php_value post_max_size 80M
+</IfModule>

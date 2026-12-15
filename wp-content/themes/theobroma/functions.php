@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once get_template_directory() . '/inc/homepage.php';
 require_once get_template_directory() . '/inc/checkout-order-button.php';
 require_once get_template_directory() . '/inc/product-images.php';
+require_once get_template_directory() . '/inc/product-videos.php';
 require_once get_template_directory() . '/inc/contact-request-validation.php';
 require_once get_template_directory() . '/inc/chocolate-sample-request.php';
 require_once get_template_directory() . '/inc/email-template.php';
