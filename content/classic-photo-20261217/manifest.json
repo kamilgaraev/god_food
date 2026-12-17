@@ -1,0 +1,12 @@
+{
+  "product_id": 484,
+  "product_name": "Набор «Классика»",
+  "file": "images/classic-portrait.webp",
+  "sha256": "e03e47dfa94eba0b506aa48d652c360ff9379cb01072932218fec5fa54db38bc",
+  "source_filename": "photo_2026-12-17 17.53.47.jpeg",
+  "source_sha256": "fe63ba988360bbeb0cd6621f63e8a904e885ef35d249026d22c30f8d922e5d60",
+  "previous_sha256": "d423efe9a50208132660da0edc4ae268eb7ba1b0b74362c71f0e694dfb49ba21",
+  "width": 1024,
+  "height": 1280,
+  "encoding": "WebP quality92, original dimensions and framing"
+}
