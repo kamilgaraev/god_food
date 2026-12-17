@@ -1,0 +1,74 @@
+{
+  "batch": "20261217",
+  "source_archives": [
+    "Драже молочный-2.zip",
+    "Драже горький-2.zip",
+    "Какао 200-2.zip",
+    "Какао 100-2.zip",
+    "Пакет 2-2.zip",
+    "Пакет 1-2.zip"
+  ],
+  "items": [
+    {
+      "key": "bag-1",
+      "sku": "theobroma-gift-bag-ribbon",
+      "name": "Подарочный пакет Theobroma с ручками-лентами",
+      "images": [
+        "photo-223d45d8ef0f820d.webp",
+        "photo-9ec11d32e467b32a.webp",
+        "photo-7adeb2451f472734.webp",
+        "photo-6fd83eabb10997f6.webp"
+      ]
+    },
+    {
+      "key": "bag-2",
+      "sku": "theobroma-branded-bag",
+      "name": "Фирменный пакет Theobroma",
+      "images": [
+        "photo-6bb56b3817f9aa5c.webp",
+        "photo-12bc9db89b08d61e.webp",
+        "photo-72d21381e9989e60.webp"
+      ]
+    },
+    {
+      "key": "dragee-milk",
+      "sku": "theobroma-cherry-milk-dragee",
+      "name": "Вишня в молочном шоколаде",
+      "images": [
+        "photo-b38a78cf97b8dfb0.webp",
+        "photo-fc5d90a42451538e.webp",
+        "photo-0a57f5a17766a6d8.webp"
+      ]
+    },
+    {
+      "key": "dragee-dark",
+      "sku": "theobroma-cherry-dark-dragee",
+      "name": "Вишня в горьком шоколаде 59%",
+      "images": [
+        "photo-2bfb264bd4473f74.webp",
+        "photo-fc990364472b5c38.webp"
+      ]
+    },
+    {
+      "key": "cacao-100",
+      "sku": "theobroma-cacao-100",
+      "name": "Какао-порошок натуральный 100 г",
+      "images": [
+        "photo-5c56633d79806ed2.webp",
+        "photo-91367cb8b33290be.webp"
+      ],
+      "expected_id": 82
+    },
+    {
+      "key": "cacao-200",
+      "sku": "theobroma-cacao-200",
+      "name": "Какао-порошок натуральный 200 г",
+      "images": [
+        "photo-cd483fd3067c8491.webp",
+        "photo-85beeef8a12b23ac.webp",
+        "photo-91367cb8b33290be.webp"
+      ],
+      "expected_id": 84
+    }
+  ]
+}
