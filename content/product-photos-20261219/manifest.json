@@ -1,0 +1,52 @@
+{
+  "batch": "20261219",
+  "source_folder": "Theobroma_фото_для_сайта_4x5",
+  "items": [
+    {
+      "key": "dragee-dark",
+      "sku": "theobroma-cherry-dark-dragee",
+      "name": "Вишня в горьком шоколаде 59%",
+      "images": [
+        "dragee-dark-01-381bb25620a5.webp",
+        "dragee-dark-02-eea7f454cd26.webp",
+        "dragee-dark-03-bd20afb415e8.webp",
+        "dragee-dark-04-a55e1660fa13.webp"
+      ]
+    },
+    {
+      "key": "dragee-milk",
+      "sku": "theobroma-cherry-milk-dragee",
+      "name": "Вишня в молочном шоколаде",
+      "images": [
+        "dragee-milk-01-d1e216dca18f.webp",
+        "dragee-milk-02-026bb7c7fd6a.webp",
+        "dragee-milk-03-138d3504b840.webp",
+        "dragee-milk-04-547d1ddf489c.webp"
+      ]
+    },
+    {
+      "key": "cacao-100",
+      "sku": "theobroma-cacao-100",
+      "name": "Какао-порошок натуральный 100 г",
+      "images": [
+        "cacao-100-01-486d9e9b5280.webp",
+        "cacao-100-02-b10a1d8fee2f.webp",
+        "cacao-100-04-dfdb164a5e03.webp",
+        "cacao-100-05-3fc6245dcb9b.webp"
+      ],
+      "expected_id": 82
+    },
+    {
+      "key": "cacao-200",
+      "sku": "theobroma-cacao-200",
+      "name": "Какао-порошок натуральный 200 г",
+      "images": [
+        "cacao-200-01-615e20cc6c0e.webp",
+        "cacao-200-02-2847d62edad4.webp",
+        "cacao-200-04-148b5dde98da.webp",
+        "cacao-200-05-77289931bffb.webp"
+      ],
+      "expected_id": 84
+    }
+  ]
+}

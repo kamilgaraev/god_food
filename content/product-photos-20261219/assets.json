@@ -1,0 +1,149 @@
+{
+  "encoding": "WebP quality92, source dimensions/framing preserved",
+  "images": [
+    {
+      "file": "images/dragee-dark-01-381bb25620a5.webp",
+      "sha256": "3a6d3e1e5b3a6ff12917ca9dffe12c55bec1aa84767630d0375a313a8c576a08",
+      "source_sha256": "381bb25620a570cc6ee59258527676a09b140e8a366f17a0c4e9371cdf83bb26",
+      "source_filename": "Драже_вишня_в_горьком_59/Theobroma_драже_вишня_горький_59_4x5_01.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 109218
+    },
+    {
+      "file": "images/dragee-dark-02-eea7f454cd26.webp",
+      "sha256": "506f90f48646aac1ba3851b230bc5f19c713bffc3f0bfeee2eb05116a5a9ed33",
+      "source_sha256": "eea7f454cd26b27c87cac08e17b460c6234d7d75655469e1d9a449533b334bb7",
+      "source_filename": "Драже_вишня_в_горьком_59/Theobroma_драже_вишня_горький_59_4x5_02.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 133864
+    },
+    {
+      "file": "images/dragee-dark-03-bd20afb415e8.webp",
+      "sha256": "ee29c9d9ab8d8cea7340ca6092c725ed5b9eab8ba1b71ee6d67342f49094cb46",
+      "source_sha256": "bd20afb415e898d3c7a9a5e2f810f51ade5bad799c078b6b7dcf5894b0f6a812",
+      "source_filename": "Драже_вишня_в_горьком_59/Theobroma_драже_вишня_горький_59_4x5_03.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 221644
+    },
+    {
+      "file": "images/dragee-dark-04-a55e1660fa13.webp",
+      "sha256": "6e4952f71111376be2da9a3954d69a0445bf3e1273e992e228c12ac96d9a95cc",
+      "source_sha256": "a55e1660fa13dec64131c7a67c92e2bb87936afa3de2c6c5d70b42bd8edaf8a7",
+      "source_filename": "Драже_вишня_в_горьком_59/Theobroma_драже_вишня_горький_59_4x5_04.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 962812
+    },
+    {
+      "file": "images/dragee-milk-01-d1e216dca18f.webp",
+      "sha256": "97e68056f37b62fd686f8731710d5062a503e6b5dd13628a67668225616d3117",
+      "source_sha256": "d1e216dca18ff0cfca0b5d1db67f02715335c33fedb3eca7ab01b320bdb9c92b",
+      "source_filename": "Драже_вишня_в_молочном/Theobroma_драже_вишня_молочный_4x5_01.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 98108
+    },
+    {
+      "file": "images/dragee-milk-02-026bb7c7fd6a.webp",
+      "sha256": "44c47188de0db257e172165f9292440a799554f1631db6cc9e19ee8bc60d7c88",
+      "source_sha256": "026bb7c7fd6ab68f40793e1e77073fa5db82e0ac3dee8a2115b41c3095096936",
+      "source_filename": "Драже_вишня_в_молочном/Theobroma_драже_вишня_молочный_4x5_02.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 94140
+    },
+    {
+      "file": "images/dragee-milk-03-138d3504b840.webp",
+      "sha256": "ab9ff49b3b23e4a72356b1451f2d1722eadf5deed88adf85f2e73824066f9105",
+      "source_sha256": "138d3504b840621fdaf8d0ea47f3632abeb4848e1981f77b8e682f0a16688b43",
+      "source_filename": "Драже_вишня_в_молочном/Theobroma_драже_вишня_молочный_4x5_03.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 144766
+    },
+    {
+      "file": "images/dragee-milk-04-547d1ddf489c.webp",
+      "sha256": "5ef25f873d54c432e24b149ee679c61b75fa3f1e37582a1f8634753ff977d317",
+      "source_sha256": "547d1ddf489c81b1ccee918a6732a3e658145ff25db7cf7a644bff9ab72d0717",
+      "source_filename": "Драже_вишня_в_молочном/Theobroma_драже_вишня_молочный_4x5_04.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 341944
+    },
+    {
+      "file": "images/cacao-100-01-486d9e9b5280.webp",
+      "sha256": "661641694ecb0f57dea106cc0a3ee7255b221efc8876465102a8f918e31220c9",
+      "source_sha256": "486d9e9b5280b668544740307cdca186ecc692ca6899ad17bcec3e36d7a426ee",
+      "source_filename": "Какао_100г/Theobroma_какао_100г_4x5_01.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 112482
+    },
+    {
+      "file": "images/cacao-100-02-b10a1d8fee2f.webp",
+      "sha256": "d549c6b2c155d7c69f82dedf69611e6e71560b4e5a9ad6926ce16dd3e8a97c6f",
+      "source_sha256": "b10a1d8fee2ff882e0d07b54112076338173dfc66e0ee5e620c688754983e25f",
+      "source_filename": "Какао_100г/Theobroma_какао_100г_4x5_02.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 164528
+    },
+    {
+      "file": "images/cacao-100-04-dfdb164a5e03.webp",
+      "sha256": "a5df1c657cf93a709873765b41035b41fa2776e9549453ee512fd07d4a9d8c91",
+      "source_sha256": "dfdb164a5e03724ca97c17723dc9afc8886a5c030ff949d6c578e7ed9303a0c6",
+      "source_filename": "Какао_100г/Theobroma_какао_100г_4x5_04.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 289384
+    },
+    {
+      "file": "images/cacao-100-05-3fc6245dcb9b.webp",
+      "sha256": "3c436be61d6d89279c6af1753b6d73eb83eafc8308cbe7dc2249957c7ba32fc5",
+      "source_sha256": "3fc6245dcb9be24cf3519f7b830eba10f6871407f79b1f49772e4caa7c8fb4b7",
+      "source_filename": "Какао_100г/Theobroma_какао_100г_4x5_05.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 1023896
+    },
+    {
+      "file": "images/cacao-200-01-615e20cc6c0e.webp",
+      "sha256": "ecd225c1343070677133e2c4bf9e38b8ac03728ff29a270713fcc434b0c15220",
+      "source_sha256": "615e20cc6c0e6706e8378cec3711a059108eea99f24289d3333db8605dad6ec6",
+      "source_filename": "Какао_200г/Theobroma_какао_200г_4x5_01.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 130682
+    },
+    {
+      "file": "images/cacao-200-02-2847d62edad4.webp",
+      "sha256": "ee624360883028d49b0d528ec9bc42c8f7a32c9e7b9572cf2d36f865a42ae9cc",
+      "source_sha256": "2847d62edad4e422ae057869346b63fe1971f07da754f94d93243be55daf4099",
+      "source_filename": "Какао_200г/Theobroma_какао_200г_4x5_02.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 151686
+    },
+    {
+      "file": "images/cacao-200-04-148b5dde98da.webp",
+      "sha256": "ed50fe89f17f87760e9b3f4674cbd28ad0e47e8ce0cabda178511ec78851a178",
+      "source_sha256": "148b5dde98dac6593d948ac99d93680e4a4121d920cf936a4e263625344c07cd",
+      "source_filename": "Какао_200г/Theobroma_какао_200г_4x5_04.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 223828
+    },
+    {
+      "file": "images/cacao-200-05-77289931bffb.webp",
+      "sha256": "fce1ee22d8defe3b09e5e8d65f018303cc5b066cb8711af9ac73e3f700f944a9",
+      "source_sha256": "77289931bffb987043411c9e864cde1c9efa83f04a73af04807dfa7a845dc859",
+      "source_filename": "Какао_200г/Theobroma_какао_200г_4x5_05.jpg",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 1005712
+    }
+  ]
+}
