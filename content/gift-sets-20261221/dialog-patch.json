@@ -1,0 +1,7 @@
+[
+  {
+    "file": "wp-content/themes/theobroma/assets/js/commerce-modals.js",
+    "before": "    const updateCart = async (cartKey, quantity, clear = false) => {",
+    "after": "    document.addEventListener('theobroma:open-cart', (event) => {\n        if (window.history.state?.theobromaModal === 'product') {\n            window.history.replaceState(null, '', returnUrl);\n        }\n        openCart(event.detail?.trigger || null);\n    });\n\n    const updateCart = async (cartKey, quantity, clear = false) => {"
+  }
+]

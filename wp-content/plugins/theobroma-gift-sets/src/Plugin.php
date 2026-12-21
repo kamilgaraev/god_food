@@ -13,6 +13,7 @@ final class Plugin {
             wp_localize_script('theobroma-gift-sets','theobromaGiftSets',['url'=>admin_url('admin-ajax.php'),'products'=>$map]);
         },120);
         foreach(['wp_ajax_tgs_config','wp_ajax_nopriv_tgs_config'] as $h){add_action($h,[self::class,'endpoint']);}
+        foreach(['wp_ajax_tgs_add','wp_ajax_nopriv_tgs_add'] as $h){add_action($h,[self::class,'addEndpoint']);}
         add_filter('woocommerce_add_cart_item_data',[self::class,'addData'],20,4);
         add_filter('woocommerce_add_cart_item',[self::class,'adjustChild'],20,1);
         add_filter('woocommerce_get_cart_item_from_session',static fn($item)=>self::adjustChild($item),20,1);
@@ -32,7 +33,7 @@ final class Plugin {
         },20,3);
         add_filter('woocommerce_order_item_visible',static fn($v,$i)=>$i->get_meta('_tgs_parent')?false:$v,20,2);
         add_filter('woocommerce_order_item_product',static function($p,$item){if($p&&$item->get_meta('_tgs_parent')){$p=clone $p;$p->set_virtual(true);}return $p;},20,2);
-        add_filter('woocommerce_loop_add_to_cart_link',static function($html,$p){if(!Model::config($p->get_id()))return $html;return '<a class="home-product-card__button" data-product-modal-link href="'.esc_url($p->get_permalink()).'">Выбрать состав</a>';},30,2);
+        add_filter('woocommerce_loop_add_to_cart_link',static function($html,$p){if(!Model::config($p->get_id()))return $html;return '<a class="home-product-card__button" data-tgs-open="'.(int)$p->get_id().'" href="'.esc_url($p->get_permalink()).'">В корзину</a>';},30,2);
         foreach(['wp_ajax_theobroma_cart_update','wp_ajax_nopriv_theobroma_cart_update'] as $h){add_action($h,[self::class,'guardUpdate'],5);}
         // YooKassa's receipt readers reject zero-price components. Keep stock/accounting
         // access unchanged: only these two payment receipt readers see the charged parent.
@@ -54,10 +55,34 @@ final class Plugin {
         $groups=[];foreach($c['groups'] as $g=>$group){if(!(int)$group['slots'])continue;$options=[];
             foreach($group['allowed'] as $pid=>$a){$part=wc_get_product((int)$pid);if(!$part||$part->get_status()!=='publish')continue;
                 $available=$part->is_in_stock()&&$part->is_purchasable();$max=$part->managing_stock()?max(0,(int)$part->get_stock_quantity()):(int)$group['slots'];
-                $options[]=['id'=>(int)$pid,'title'=>$part->get_name(),'description'=>Model::description($part),'image'=>wp_get_attachment_image_url($part->get_image_id(),'woocommerce_thumbnail')?:wc_placeholder_img_src(),'available'=>$available&&$max>0,'max'=>$max,'extra'=>(float)($a['extra']??0)];
+                $options[]=['id'=>(int)$pid,'title'=>$part->get_name(),'description'=>Model::description($part),'image'=>wp_get_attachment_image_url($part->get_image_id(),'woocommerce_thumbnail')?:wc_placeholder_img_src(),'available'=>$available&&$max>0,'max'=>$max,'managed'=>$part->managing_stock(),'extra'=>(float)($a['extra']??0)];
             }$groups[]=['grams'=>(string)$g,'slots'=>(int)$group['slots'],'options'=>$options];
         }
-        wp_send_json_success(['id'=>$id,'name'=>$p->get_name(),'groups'=>$groups,'defaults'=>Model::defaults($c),'price'=>$p->get_price('edit')===''?null:(float)$p->get_price('edit'),'currency'=>get_woocommerce_currency(),'inStock'=>$p->is_in_stock()]);
+        wp_send_json_success(['id'=>$id,'name'=>$p->get_name(),'image'=>wp_get_attachment_image_url($p->get_image_id(),'large')?:wc_placeholder_img_src(),'nonce'=>wp_create_nonce('tgs_cart'),'groups'=>$groups,'defaults'=>Model::defaults($c),'price'=>$p->get_price('edit')===''?null:(float)$p->get_price('edit'),'currency'=>get_woocommerce_currency(),'inStock'=>$p->is_in_stock()]);
+    }
+    public static function addEndpoint(): void {
+        check_ajax_referer('tgs_cart','nonce');
+        if(!WC()->cart)wc_load_cart();
+        $notices=wc_get_notices();$status=200;$result=[];
+        try{
+            $rawQuantity=$_POST['quantity']??'1';
+            if(!is_scalar($rawQuantity)||!preg_match('/^[1-9][0-9]{0,2}$/D',(string)$rawQuantity))throw new \Exception('Укажите целое количество наборов от 1 до 999.');
+            $rawId=$_POST['product_id']??'';
+            if(!is_scalar($rawId)||!ctype_digit((string)$rawId))throw new \Exception('Набор не найден.');
+            $id=(int)$rawId;$qty=(int)$rawQuantity;
+            $raw=$_POST['tgs_selection']??null;
+            if(!is_string($raw))throw new \Exception('Выберите состав набора.');
+            $valid=Model::validate($id,wp_unslash($raw),$qty);
+            $key=WC()->cart->add_to_cart($id,$qty,0,[],['tgs_selection'=>$valid['selection']]);
+            if(!$key){$errors=wc_get_notices('error');throw new \Exception($errors?wp_strip_all_tags((string)end($errors)['notice']):'Не удалось добавить набор. Проверьте наличие.');}
+            WC()->cart->calculate_totals();
+            WC()->session->set_customer_session_cookie(true);
+            WC()->session->save_data();
+            $result=['key'=>$key,'count'=>WC()->cart->get_cart_contents_count(),'total'=>WC()->cart->get_total('edit')];
+        }catch(\Throwable $e){$status=422;$result=['message'=>wp_strip_all_tags($e->getMessage())];}
+        wc_set_notices($notices);
+        if($status!==200)wp_send_json_error($result,$status);
+        wp_send_json_success($result);
     }
     public static function addData(array $data,int $id,int $variation=0,mixed $quantity=1): array {
         if(isset($data['_tgs_parent'])){if(!self::$adding){throw new \Exception('Нельзя отдельно добавить компонент набора.');}return $data;}

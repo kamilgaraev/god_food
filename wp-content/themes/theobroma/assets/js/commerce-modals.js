@@ -445,6 +445,13 @@
         }
     };
 
+    document.addEventListener('theobroma:open-cart', (event) => {
+        if (window.history.state?.theobromaModal === 'product') {
+            window.history.replaceState(null, '', returnUrl);
+        }
+        openCart(event.detail?.trigger || null);
+    });
+
     const updateCart = async (cartKey, quantity, clear = false) => {
         content.classList.add('is-updating');
         try {
