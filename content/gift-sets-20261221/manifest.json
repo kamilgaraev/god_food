@@ -1,0 +1,102 @@
+{
+  "source": "Theobroma_корпоративные_подарки_ТрасГрупп_final_v2.pdf, page6",
+  "shipping_gross_weights": null,
+  "items": [
+    {
+      "key": "large",
+      "sku": "theobroma-gift-large",
+      "name": "Большой подарочный набор",
+      "price": "3100",
+      "slots": {
+        "100": 2,
+        "30": 3
+      },
+      "net_grams": 290,
+      "dimensions_cm": [
+        40,
+        20,
+        5.5
+      ],
+      "image": "images/set-1.webp",
+      "sha256": "9823b56579e7cc4ed83539ee97a051c225b4c81bf1f9386ae2b4aa540c729761",
+      "defaults": {
+        "56": 1,
+        "60": 1,
+        "72": 1,
+        "76": 1,
+        "80": 1
+      }
+    },
+    {
+      "key": "medium",
+      "sku": "theobroma-gift-medium",
+      "name": "Средний подарочный набор",
+      "price": "2100",
+      "slots": {
+        "100": 1,
+        "30": 2
+      },
+      "net_grams": 160,
+      "dimensions_cm": [
+        20,
+        25.7,
+        5.5
+      ],
+      "image": "images/set-2.webp",
+      "sha256": "e62feb2d9d1b7ec4f27e635dbf945549622327f8af27c64b01bfbd3202ea45c9",
+      "defaults": {
+        "56": 1,
+        "76": 1,
+        "80": 1
+      }
+    },
+    {
+      "key": "five-bars",
+      "sku": "theobroma-gift-five-bars",
+      "name": "Средний набор — 5 батончиков",
+      "price": "",
+      "slots": {
+        "100": 0,
+        "30": 5
+      },
+      "net_grams": 150,
+      "dimensions_cm": [
+        20,
+        25.7,
+        5.5
+      ],
+      "image": "images/set-3.webp",
+      "sha256": "cbeebbcd204332fdf3565b849bb8f98b8cf7c5fdf4a2a91c176f7e9c55eca45e",
+      "defaults": {
+        "72": 1,
+        "76": 1,
+        "80": 1,
+        "68": 1,
+        "78": 1
+      }
+    },
+    {
+      "key": "small",
+      "sku": "theobroma-gift-small",
+      "name": "Малый подарочный набор",
+      "price": "1100",
+      "slots": {
+        "100": 0,
+        "30": 3
+      },
+      "net_grams": 90,
+      "dimensions_cm": [
+        20,
+        17,
+        2.5
+      ],
+      "image": "images/set-4.webp",
+      "sha256": "588ecab3c03195966146f5711407b1f2657617b2f44f64472acdf9cc7cb31845",
+      "defaults": {
+        "72": 1,
+        "76": 1,
+        "80": 1
+      }
+    }
+  ]
+}

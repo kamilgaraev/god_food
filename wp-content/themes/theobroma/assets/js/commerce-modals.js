@@ -465,6 +465,12 @@
         } catch (error) {
             if (error.name !== 'AbortError') {
                 content.classList.remove('is-updating');
+                content.querySelector('[data-cart-error]')?.remove();
+                const notice = document.createElement('p');
+                notice.dataset.cartError = '';
+                notice.setAttribute('role', 'alert');
+                notice.textContent = error.message || 'Не удалось изменить корзину.';
+                content.prepend(notice);
             }
         }
     };

@@ -1,0 +1,40 @@
+.tgs-ready .product-detail-buy form.cart { display:none!important; }
+.tgs-builder { margin:1.75rem 0 0; padding:1.25rem; border:1px solid #dfd1bd; border-radius:.5rem; background:#fbf8f3; color:#29251f; }
+.tgs-builder form.tgs-form { display:block!important; margin:0; width:100%; }
+.tgs-builder h2 { font-family:inherit; font-size:1.25rem; line-height:1.3; font-weight:500; margin:0 0 .4rem; text-transform:none; }
+.tgs-hint,.tgs-status { font-size:.875rem; line-height:1.5; color:#81776d; margin:0 0 1rem; }
+.tgs-summary ul { list-style:none; padding:0; margin:.75rem 0 1rem; }
+.tgs-summary li { position:relative; padding:.6rem 3.25rem .6rem 0; border-bottom:1px solid #e8dfd3; font-size:.875rem; line-height:1.4; }
+.tgs-summary li span { display:block; font-size:.8rem; color:#81776d; }
+.tgs-summary li b { position:absolute; right:0; top:.6rem; font-weight:500; color:#98772c; }
+.tgs-details { border:0!important; padding:0!important; margin:0 0 1rem; }
+.tgs-details>summary { cursor:pointer; color:#937128; font-size:.9rem; text-decoration:underline; text-underline-offset:.2rem; padding:.4rem 0!important; }
+.tgs-tabs { display:flex; gap:.4rem; margin:.75rem 0; }
+.tgs-tab { flex:1; font:inherit; font-size:.8rem; cursor:pointer; background:#f2eade; border:1px solid transparent; border-radius:1.5rem; padding:.6rem .5rem; color:#6d6255; }
+.tgs-tab.is-active { color:#fff; background:#b0903d; }
+.tgs-tab b { font-weight:500; white-space:nowrap; }
+.tgs-options { max-height:24rem; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+.tgs-option { display:flex; align-items:center; gap:.7rem; border-bottom:1px solid #e8dfd3; padding:.65rem 0; }
+.tgs-option>img { width:3.25rem; height:4rem; object-fit:contain; border-radius:.2rem; flex-shrink:0; }
+.tgs-option-copy { flex:1; min-width:0; }
+.tgs-option-copy strong { display:block; font-weight:400; font-size:.8rem; line-height:1.4; }
+.tgs-option-copy span,.tgs-option-copy small { display:block; font-size:.75rem; line-height:1.4; color:#81776d; }
+.tgs-option.is-unavailable { opacity:.55; }
+.tgs-stepper { display:flex; align-items:center; gap:.35rem; flex-shrink:0; }
+.tgs-stepper button { width:1.8rem; height:1.8rem; display:grid; place-items:center; padding:0; border:1px solid #d5bd85; border-radius:50%; background:transparent; color:#8d6c23; font:inherit; cursor:pointer; }
+.tgs-stepper button:disabled { opacity:.3; cursor:default; }
+.tgs-stepper output { min-width:1rem; text-align:center; font-size:.85rem; }
+.tgs-reset { border:0; padding:.75rem 0; color:#8d6c23; background:transparent; text-decoration:underline; cursor:pointer; font:inherit; font-size:.8rem; }
+.tgs-footer { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:1rem 0; }
+.tgs-price-label { display:block; font-size:.75rem; color:#81776d; margin-bottom:.2rem; }
+.tgs-price { display:block; color:#b0903d; font-weight:500; font-size:1.4rem; }
+.tgs-quantity { display:flex; align-items:center; gap:.5rem; font-size:.8rem; }
+.tgs-quantity input { width:3.75rem!important; min-width:0!important; padding:.5rem!important; border:1px solid #dfd1bd!important; border-radius:.3rem; background:transparent; font:inherit; }
+.tgs-builder .tgs-add { display:block; width:100%; border:0; border-radius:2rem; padding:.9rem .75rem; background:#b0903d; color:#fff; font:inherit; font-size:.95rem; cursor:pointer; }
+.tgs-builder .tgs-add:disabled { opacity:.5; cursor:default; }
+.tgs-builder button:focus-visible { outline:2px solid #b0903d; outline-offset:3px; }
+.commerce-cart-product .variation { grid-column:2/-1; margin:.25rem 1rem .75rem 0; font-size:.75rem; line-height:1.5; color:#81776d; }
+.commerce-cart-product .variation p { margin:0; }
+.commerce-cart-product .variation dt { font-weight:500; }
+.commerce-cart-product .variation dd { margin:0; }
+@media(max-width:600px){.tgs-builder{padding:1rem;margin-top:1.25rem;}.tgs-tab{font-size:.75rem}.tgs-options{max-height:22rem}.tgs-option{gap:.5rem}.tgs-option>img{width:2.5rem;height:3.25rem}.tgs-stepper{gap:.2rem}.tgs-stepper button{width:1.6rem;height:1.6rem}.tgs-quantity{display:block}.tgs-quantity input{display:block;margin-top:.25rem}}

@@ -1,0 +1,27 @@
+[
+  {
+    "file": "wp-content/themes/theobroma/template-parts/commerce/cart-modal.php",
+    "before": "if (!$cart_product instanceof WC_Product || !$cart_product->exists()) {",
+    "after": "if (!$cart_product instanceof WC_Product || !$cart_product->exists() || !apply_filters('woocommerce_cart_item_visible', true, $cart_item, $cart_key)) {"
+  },
+  {
+    "file": "wp-content/themes/theobroma/template-parts/commerce/cart-modal.php",
+    "before": "</a></h3>\n                    <div class=\"commerce-cart-quantity\"",
+    "after": "</a></h3>\n                    <?php echo wc_get_formatted_cart_item_data($cart_item); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>\n                    <div class=\"commerce-cart-quantity\""
+  },
+  {
+    "file": "wp-content/themes/theobroma/assets/js/commerce-modals.js",
+    "before": "                content.classList.remove('is-updating');\n            }\n        }\n    };\n\n    const addProduct",
+    "after": "                content.classList.remove('is-updating');\n                content.querySelector('[data-cart-error]')?.remove();\n                const notice = document.createElement('p');\n                notice.dataset.cartError = '';\n                notice.setAttribute('role', 'alert');\n                notice.textContent = error.message || 'Не удалось изменить корзину.';\n                content.prepend(notice);\n            }\n        }\n    };\n\n    const addProduct"
+  },
+  {
+    "file": "wp-content/plugins/theobroma-1c/src/Orders/WooOrderMapper.php",
+    "before": "foreach($o->get_items('line_item') as $i){$p=$i->get_product();",
+    "after": "foreach($o->get_items('line_item') as $i){if($i->get_meta('_tgs_parent',true))continue;$p=$i->get_product();"
+  },
+  {
+    "file": "wp-content/plugins/theobroma-1c/src/Orders/WooOrderMapper.php",
+    "before": "(string)$i->get_name(),(string)$i->get_quantity()",
+    "after": "(string)$i->get_name().($i->get_meta('Состав набора',true)?' — '.(string)$i->get_meta('Состав набора',true):''),(string)$i->get_quantity()"
+  }
+]

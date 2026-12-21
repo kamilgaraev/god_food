@@ -25,7 +25,7 @@ $cart = WC()->cart->get_cart();
             <?php foreach ($cart as $cart_key => $cart_item) : ?>
                 <?php
                 $cart_product = $cart_item['data'] ?? null;
-                if (!$cart_product instanceof WC_Product || !$cart_product->exists()) {
+                if (!$cart_product instanceof WC_Product || !$cart_product->exists() || !apply_filters('woocommerce_cart_item_visible', true, $cart_item, $cart_key)) {
                     continue;
                 }
                 $quantity = max(1, (int) ($cart_item['quantity'] ?? 1));
@@ -35,6 +35,7 @@ $cart = WC()->cart->get_cart();
                         <?php echo wp_kses_post($cart_product->get_image('woocommerce_thumbnail', array('loading' => 'eager'))); ?>
                     </a>
                     <h3><a href="<?php echo esc_url($cart_product->get_permalink()); ?>" data-product-modal-link><?php echo esc_html(theobroma_frontend_product_title($cart_product->get_name(), $cart_product->get_id())); ?></a></h3>
+                    <?php echo wc_get_formatted_cart_item_data($cart_item); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                     <div class="commerce-cart-quantity" aria-label="Количество">
                         <button type="button" data-cart-quantity="<?php echo esc_attr((string) max(0, $quantity - 1)); ?>" aria-label="Уменьшить количество">−</button>
                         <span><?php echo esc_html((string) $quantity); ?></span>
