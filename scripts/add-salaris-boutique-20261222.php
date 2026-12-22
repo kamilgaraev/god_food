@@ -6,7 +6,7 @@ require '/var/www/html/wp-load.php';
 $host=(string)wp_parse_url(home_url('/'),PHP_URL_HOST);
 if(!in_array($host,['theobroma.one','theobroma.uit-dev.ru'],true)||!post_type_exists('theobroma_boutique'))throw new RuntimeException('Unexpected site');
 $root=$argv[1]??'';$mode=$argv[2]??'dry-run';
-if(!in_array($mode,['dry-run','apply','verify'],true))throw new RuntimeException('Unknown mode');
+if(!in_array($mode,['dry-run','apply','verify','update-map'],true))throw new RuntimeException('Unknown mode');
 $m=json_decode((string)file_get_contents($root.'/manifest.json'),true,512,JSON_THROW_ON_ERROR);$b=$m['boutique'];$image=$root.'/'.$m['image'];
 if(hash_file('sha256',$image)!==$m['image_sha256']||getimagesize($image)[0]!==1400)throw new RuntimeException('Image mismatch');
 $key=theobroma_buy_meta_key('source_key');
@@ -17,6 +17,20 @@ foreach($all as $p){if(in_array($p->ID,$ids,true))continue;if($p->post_title===$
 if($mode==='dry-run'){echo wp_json_encode(['host'=>$host,'existing'=>$ids,'create'=>$b,'image_bytes'=>filesize($image)],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES).PHP_EOL;return;}
 $createdPost=0;$attachment=0;
 try{
+ if($mode==='update-map'){
+  if(!$ids)throw new RuntimeException('Boutique is absent');
+  $id=(int)$ids[0];$field=theobroma_buy_meta_key('map_url');$current=theobroma_buy_meta('map_url',$id);
+  if($current!==$b['map_url']){
+   $expected='https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%A2%D0%A6%20%D0%A1%D0%B0%D0%BB%D0%B0%D1%80%D0%B8%D1%81';
+   if($current!==$expected)throw new RuntimeException('Map link changed concurrently; inspect first');
+   $own=['post'=>(array)get_post($id),'meta'=>get_post_meta($id)];$backup='/tmp/theobroma-salaris-map-before-20261222.json';
+   if(file_exists($backup))throw new RuntimeException('Map backup exists; inspect prior run');
+   if(file_put_contents($backup,wp_json_encode($own,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),LOCK_EX)===false)throw new RuntimeException('Map backup failed');chmod($backup,0600);
+   if(!update_post_meta($id,$field,$b['map_url'],$current))throw new RuntimeException('Map update failed');
+   $own['meta'][$field]=[$b['map_url']];
+   if(['post'=>(array)get_post($id),'meta'=>get_post_meta($id)]!==$own)throw new RuntimeException('Unexpected boutique change');
+  }
+ }
  if(!$ids){
   if($mode!=='apply')throw new RuntimeException('Boutique is absent');
   $backup='/tmp/theobroma-salaris-before-20261222.json';if(file_exists($backup))throw new RuntimeException('Backup exists; inspect prior run');
