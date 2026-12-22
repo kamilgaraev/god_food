@@ -1,0 +1,25 @@
+{
+  "source": "IMG_3470.JPG",
+  "source_size": [
+    5616,
+    3744
+  ],
+  "source_bytes": 5257815,
+  "source_sha256": "4db6c46293d998bca41775c76ef13b8f0cb0b7144356affa636025f862066dd2",
+  "image": "buy-salaris.webp",
+  "image_size": [
+    1400,
+    934
+  ],
+  "image_bytes": 144970,
+  "image_sha256": "847bb2fdeae8b7a7c961ffebaff7ffefd42815069b324164d70c7fe4d519b052",
+  "processing": "cwebp -q 82 -m 6 -resize 1400 0 -metadata none; no crop",
+  "boutique": {
+    "source_key": "salaris-20261222",
+    "title": "ТЦ «Саларис»",
+    "address": "Москва, ТЦ «Саларис»",
+    "hours": "Ежедневно 10:00–22:00",
+    "map_url": "https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%A2%D0%A6%20%D0%A1%D0%B0%D0%BB%D0%B0%D1%80%D0%B8%D1%81",
+    "menu_order": 1
+  }
+}
