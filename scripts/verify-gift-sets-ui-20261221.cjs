@@ -7,7 +7,18 @@ const catalog=host+'/product-category/chocolate-sets/';
  for(const [id,rows,price]of [[745,5,3100],[747,3,2100],[749,5,null],[751,3,1100]]){
   const trigger=page.locator(`[data-tgs-open="${id}"]`).first();assert.equal((await trigger.innerText()).trim(),'В корзину');await trigger.click();await d.locator('.tgs-row').first().waitFor();assert.equal(await d.locator('.tgs-row').count(),rows);assert.equal(await d.locator('[data-tgs-add]').isDisabled(),price===null);assert(!(await d.innerText()).includes('Мы подобрали для вас'));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await d.locator('.tgs-row').last().scrollIntoViewIfNeeded();assert(await d.locator('.tgs-row').last().isVisible());assert(await d.locator('[data-tgs-add]').isVisible());
-  if(id===745){await d.locator('[name="tgs_quantity"]').fill('2');await d.locator('[name="tgs_quantity"]').press('Tab');assert.match(await d.locator('.tgs-purchase-total>strong').innerText(),/6\s?200/);await d.locator('[name="tgs_quantity"]').fill('1');await d.locator('[name="tgs_quantity"]').press('Tab');}
+  if(id===745){
+   const quantity=d.locator('[name="tgs_quantity"]'),sum=d.locator('.tgs-purchase-total>strong');
+   const minus=d.locator('[data-tgs-step="-1"]'),plus=d.locator('[data-tgs-step="1"]');
+   assert(await minus.isDisabled());
+   await plus.click();assert.equal(await quantity.inputValue(),'2');assert.match(await sum.innerText(),/6\s?200/);
+   await minus.click();assert.equal(await quantity.inputValue(),'1');
+   await quantity.fill('999');assert(await plus.isDisabled());
+   await quantity.fill('');assert(await d.locator('[data-tgs-add]').isDisabled());
+   await quantity.pressSequentially('12');assert.match(await sum.innerText(),/37\s?200/);
+   assert(await quantity.evaluate(input=>document.activeElement===input));
+   await quantity.fill('1');
+  }
   await d.locator('[data-tgs-replace="0"]').click();assert.equal(await d.locator('.tgs-choices').count(),1);assert.equal(await d.locator('.tgs-row').count(),0);const initial=await d.locator('.tgs-choice.is-selected').getAttribute('data-tgs-choice');
   if(id===745){assert(await d.locator('[data-tgs-choice="62"]').isDisabled());assert.equal(await d.locator('[data-tgs-choice="72"]').count(),0);await d.locator('[data-tgs-choice="52"]').click();await d.locator('[data-tgs-save]').click();assert.match(await d.locator('.tgs-row').first().innerText(),/кориандром/);await d.locator('[data-tgs-replace="0"]').click();await d.locator(`[data-tgs-choice="${initial}"]`).click();await page.keyboard.press('Escape');assert.match(await d.locator('.tgs-row').first().innerText(),/кориандром/);checks+=3;}
   else{await page.keyboard.press('Escape');assert.equal(await d.locator('.tgs-row').count(),rows);checks++;}

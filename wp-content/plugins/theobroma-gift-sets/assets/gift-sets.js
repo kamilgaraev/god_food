@@ -23,7 +23,25 @@ function ensureDialog(){
   if(e.target.closest('[data-tgs-add]'))submit();
   if(e.target.closest('[data-tgs-retry]'))open(state?.id,opener);
  });
- dialog.addEventListener('change',e=>{if(e.target.matches('[name="tgs_quantity"]')&&state){const n=Number(e.target.value);state.quantity=Number.isInteger(n)&&n>=1&&n<=999?n:0;renderFooter();}});
+ dialog.addEventListener('input',event=>{
+  const input=event.target;
+  if(input.name!=='tgs_quantity'||!state||adding)return;
+  state.quantity=input.validity.valid && /^[0-9]+$/.test(input.value)?input.valueAsNumber:0;
+  refreshPurchase();
+ });
+ dialog.addEventListener('click',event=>{
+  const step=event.target.closest('[data-tgs-step]');
+  if(!step||step.disabled||adding||!state)return;
+  state.quantity=Math.min(999,Math.max(1,state.quantity+Number(step.dataset.tgsStep)));
+  dialog.querySelector('[name="tgs_quantity"]').value=state.quantity;
+  refreshPurchase();
+ });
+ dialog.addEventListener('keydown',event=>{
+  if(event.target.name==='tgs_quantity'&&event.key==='Enter'){
+   event.preventDefault();
+   if(state.quantity)event.target.blur();
+  }
+ });
  dialog.addEventListener('cancel',e=>{e.preventDefault();back();});
  dialog.addEventListener('close',()=>document.documentElement.classList.remove('tgs-dialog-open'));
  document.addEventListener('keydown',e=>{if(dialog.open&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();back();}},true);
@@ -51,7 +69,7 @@ function render(){if(!state?.data)return;
  else{
   let rows='';let offset=0;
   for(const g of state.data.groups){rows+=`<section class="tgs-group"><h3>${g.grams==='100'?'Плитки':'Батончики'} · ${g.slots} шт.</h3>`;
-   for(let n=0;n<g.slots;n++){const index=offset+n;const slot=state.slots[index];const o=optionFor(slot);rows+=`<article class="tgs-row">${o?`<img src="${esc(o.image)}" alt="" width="48" height="60">`:'<div class="tgs-empty-image" aria-hidden="true">+</div>'}<div class="tgs-row-copy"><strong>${esc(o?.title||'Выберите вкус')}</strong>${o?.description?`<span>${esc(o.description)}</span>`:''}<small>${g.grams} г · 1 шт.${o?.extra?' · +'+esc(money(o.extra,state.data.currency)):''}</small>${o&&!canPick(o,index)?'<small class="tgs-error">Нужна замена</small>':''}</div><button type="button" class="tgs-link" data-tgs-replace="${index}" aria-label="Заменить ${esc(o?.title||'шоколад')} ${g.grams} г">${o?'Заменить':'Выбрать'}</button></article>`;}
+   for(let n=0;n<g.slots;n++){const index=offset+n;const slot=state.slots[index];const o=optionFor(slot);rows+=`<article class="tgs-row">${o?`<img src="${esc(o.image)}" alt="" width="48" height="60">`:'<div class="tgs-empty-image" aria-hidden="true">+</div>'}<div class="tgs-row-copy"><strong>${esc(o?.title||'Выберите вкус')}</strong>${o?.description?`<span>${esc(o.description)}</span>`:''}<small>${g.grams} г · 1 шт.${o?.extra?' · +'+esc(money(o.extra,state.data.currency)):''}</small><small class="tgs-error" data-tgs-unavailable hidden>Нужна замена</small></div><button type="button" class="tgs-link" data-tgs-replace="${index}" aria-label="Заменить ${esc(o?.title||'шоколад')} ${g.grams} г">${o?'Заменить':'Выбрать'}</button></article>`;}
    offset+=g.slots;rows+='</section>';
   }
   body().innerHTML=`<div class="tgs-main"><figure class="tgs-photo"><img src="${esc(state.data.image)}" alt="${esc(state.data.name)}" width="1216" height="684"></figure><section class="tgs-composition"><div class="tgs-title-line"><h2>${esc(state.data.name)}</h2><span class="tgs-title-price">${total()===null?'Цена уточняется':esc(money(total(),state.data.currency))}</span></div>${rows}<p class="tgs-feedback" role="status" aria-live="polite"></p></section></div>`;
@@ -64,9 +82,40 @@ function renderPickerChoices(){if(state.edit===null)return;const slot=state.slot
 }
 function renderFooter(){if(!state?.data)return;const footer=dialog.querySelector('.tgs-footer');
  if(state.edit!==null){const o=group(state.slots[state.edit].grams).options.find(o=>o.id===state.draft);footer.innerHTML=`<button type="button" class="tgs-primary tgs-save" data-tgs-save ${!o||!canPick(o,state.edit)||adding?'disabled':''}>Сохранить выбор</button>`;return;}
- const amount=total();footer.innerHTML=`<div class="tgs-purchase"><div class="tgs-purchase-total"><strong>${amount===null?'Цена уточняется':esc(money(amount*Math.max(1,state.quantity),state.data.currency))}</strong><label class="tgs-quantity">Наборов<input name="tgs_quantity" aria-label="Количество наборов" type="number" min="1" max="999" step="1" value="${state.quantity||''}" inputmode="numeric" ${adding?'disabled':''}></label></div><button type="button" class="tgs-primary tgs-add" data-tgs-add ${!ready()||amount===null||!state.data.inStock||adding?'disabled':''}>${adding?'Добавляем…':amount===null?'Цена уточняется':!state.data.inStock?'Нет в наличии':'В корзину'}</button></div>`;
- const feedback=body().querySelector('.tgs-feedback');if(feedback){feedback.textContent=amount===null?'Можно выбрать состав. Цена этого набора пока уточняется.':!state.quantity?'Укажите количество наборов от 1 до 999.':!ready()?'Замените недоступные вкусы или заполните все места в наборе.':'';}
- const titlePrice=body().querySelector('.tgs-title-price');if(titlePrice)titlePrice.textContent=amount===null?'Цена уточняется':money(amount,state.data.currency);
+ footer.innerHTML=`<div class="tgs-purchase">
+   <div class="tgs-purchase-total">
+    <strong aria-live="polite" aria-atomic="true"></strong>
+    <div class="tgs-quantity" role="group" aria-label="Количество наборов">
+     <button type="button" data-tgs-step="-1" aria-label="Уменьшить количество наборов">−</button>
+     <input name="tgs_quantity" aria-label="Количество наборов" aria-describedby="tgs-quantity-error" type="number" min="1" max="999" step="1" required value="${state.quantity||''}" inputmode="numeric" enterkeyhint="done">
+     <button type="button" data-tgs-step="1" aria-label="Увеличить количество наборов">+</button>
+    </div>
+   </div>
+   <button type="button" class="tgs-primary tgs-add" data-tgs-add></button>
+  </div>
+  <div id="tgs-quantity-error" class="tgs-error" role="status"></div>`;
+ refreshPurchase();
+}
+function refreshPurchase(){
+ const footer=dialog.querySelector('.tgs-footer');
+ const amount=total();
+ const {quantity,data}=state;
+ const input=footer.querySelector('[name="tgs_quantity"]');
+ const add=footer.querySelector('[data-tgs-add]');
+ const valid=ready();
+ input.disabled=adding;
+ input.setAttribute('aria-invalid',String(!quantity));
+ footer.querySelector('[data-tgs-step="-1"]').disabled=adding||quantity<=1;
+ footer.querySelector('[data-tgs-step="1"]').disabled=adding||quantity>=999;
+ footer.querySelector('.tgs-purchase-total>strong').textContent=amount===null?'Цена уточняется':quantity?money(amount*quantity,data.currency):'—';
+ footer.querySelector('#tgs-quantity-error').textContent=quantity?'':'Введите целое число от 1 до 999';
+ add.disabled=adding||!valid||amount===null||!data.inStock;
+ add.textContent=adding?'Добавляем…':amount===null?'Цена уточняется':!data.inStock?'Нет в наличии':'В корзину';
+ body().querySelectorAll('[data-tgs-unavailable]').forEach((note,index)=>{
+  const option=optionFor(state.slots[index]);
+  note.hidden=!option||canPick(option,index);
+ });
+ body().querySelector('.tgs-feedback').textContent=amount===null?'Можно выбрать состав. Цена этого набора пока уточняется.':quantity&&!valid?'Замените недоступные вкусы или заполните все места в наборе.':'';
 }
 async function submit(){if(adding||!state?.data||state.edit!==null||!ready()||total()===null||!state.data.inStock)return;
  const current=state;const selection={};for(const slot of state.slots)selection[slot.id]=(selection[slot.id]||0)+1;adding=true;renderFooter();
