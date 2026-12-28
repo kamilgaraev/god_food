@@ -4,13 +4,14 @@ namespace Theobroma\OneC\Tests;
 
 final class ClassicSetExpanderTest
 {
-    public function testClassicExpandsToFiveIdentifiedCowMilkComponents(): void { $this->run('classic'); }
+    public function testClassicExportsSixAgreedPrices(): void { $this->run('classic'); }
     public function testMultipleSetsKeepAmountsQuantitiesAndDiscount(): void { $this->run('multiple'); }
-    public function testFreeSetStillExportsFiveComponents(): void { $this->run('free'); }
+    public function testFreeSetStillExportsSixComponents(): void { $this->run('free'); }
     public function testRoundingNeverLosesACentOrCreatesNegativeDiscount(): void { $this->run('rounding'); }
     public function testMissingComponentFailsRatherThanDroppingChocolate(): void { $this->run('missing'); }
     public function testOrdinaryProductIsNotExpanded(): void { $this->run('ordinary'); }
     public function testMapperExportsClassicAndOrdinaryItemsTogether(): void { $this->run('mapper'); }
+    public function testConfiguredBagIdentifiersTakePriority(): void { $this->run('bag-meta'); }
     private function run(string $scenario): void
     {
         $process=proc_open([PHP_BINARY,__DIR__.'/fixtures/classic-set.php',$scenario],[0=>['pipe','r'],1=>['pipe','w'],2=>['pipe','w']],$pipes);

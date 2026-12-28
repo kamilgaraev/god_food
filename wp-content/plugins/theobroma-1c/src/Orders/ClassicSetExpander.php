@@ -9,14 +9,17 @@ use Theobroma\OneC\Products\ProductIdentifiers;
 final class ClassicSetExpander
 {
     private const PRODUCT_ID = 484;
+    private const BAG_SKU = 'theobroma-gift-bag-ribbon';
+    private const BAG_NAME = 'Бумажный пакет 38*20*10 с лентой';
 
-    /** Fixed allocation weights keep historical exports independent of later catalog prices. */
+    /** Agreed unit prices in RUB for a 2200 RUB set, also used as weights for adjusted totals. */
     private const COMPONENTS = [
         'theobroma-100-70' => 690,
         'theobroma-100-cow' => 610,
-        'theobroma-30-59-cherry-almond' => 230,
         'theobroma-30-raspberry' => 220,
         'theobroma-30-strawberry' => 230,
+        'theobroma-30-59-cherry-almond' => 230,
+        self::BAG_SKU => 220,
     ];
 
     /** @return list<OrderLineData>|null Null means an ordinary product. */
@@ -55,6 +58,10 @@ final class ClassicSetExpander
         $lines = [];
         foreach ($parts as $index => $part) {
             $product = $part['product'];
+            $accountingName = (string) $product->get_meta('_theobroma_1c_name', true);
+            if ($product->get_sku() === self::BAG_SKU && trim($accountingName) === '') {
+                $accountingName = self::BAG_NAME;
+            }
             $lines[] = new OrderLineData(
                 new ProductIdentifiers(
                     (string) $product->get_sku(),
@@ -70,7 +77,7 @@ final class ClassicSetExpander
                 $this->money($part['unit']),
                 $this->money($part['subtotal'] - $discounts[$index]),
                 $this->money($discounts[$index]),
-                (string) $product->get_meta('_theobroma_1c_name', true)
+                $accountingName
             );
         }
         return $lines;
