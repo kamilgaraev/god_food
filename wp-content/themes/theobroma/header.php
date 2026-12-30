@@ -12,7 +12,7 @@ if ($holiday_shipping) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php wp_head(); ?>
 </head>
-<body <?php body_class($holiday_shipping ? 'holiday-shipping' : (is_page('Корпоративные подарки') ? 'corporate-no-shipping' : '')); ?>>
+<body <?php body_class(is_page('Корпоративные подарки') ? 'corporate-no-shipping' : ''); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#theobroma-main">Перейти к основному содержимому</a>
 <?php
@@ -22,14 +22,10 @@ $cart_url = function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/
 $cart_count = function_exists('WC') && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
 ?>
 <header class="site-header">
-    <?php if ($holiday_shipping || !is_page('Корпоративные подарки')) : ?>
+    <?php if (!is_page('Корпоративные подарки')) : ?>
     <a class="shipping" href="<?php echo esc_url(theobroma_page_url('Доставка и оплата')); ?>">
         <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/truck-original.webp'); ?>" width="18" height="18" decoding="async" alt="">
-        <?php if ($holiday_shipping) : ?>
-            <span>Заказы принимаем. <strong>Собираем и отгружаем с&nbsp;11&nbsp;января</strong></span>
-        <?php else : ?>
-            <span><?php echo esc_html(theobroma_content('shipping_text')); ?></span>
-        <?php endif; ?>
+        <span><?php echo esc_html(theobroma_content('shipping_text')); ?></span>
     </a>
     <?php endif; ?>
     <nav class="nav" aria-label="Основная навигация">
@@ -82,4 +78,13 @@ $cart_count = function_exists('WC') && WC()->cart ? WC()->cart->get_cart_content
         </ul>
     </nav>
 </div>
+<?php if ($holiday_shipping && !is_page('Доставка и оплата') && !(function_exists('is_checkout') && is_checkout())) : ?>
+    <aside class="holiday-shipping-banner" aria-label="График работы фабрики">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3"/>
+            <path d="M7 3v4m10-4v4M3 10h18m-13 5 2-1v4m3-3 2-1v4"/>
+        </svg>
+        <div>Заказать шоколад можно и в праздники. <strong>Сборку и отправку возобновим 11&nbsp;января.</strong></div>
+    </aside>
+<?php endif; ?>
 <?php if (!is_front_page()) : ?><span class="skip-target" id="theobroma-main" tabindex="-1"></span><?php endif; ?>

@@ -1,17 +1,25 @@
-body.holiday-shipping {
-    --home-shipping-height: clamp(40px, 2.5vw, 51px);
-}
-.holiday-shipping .site-header .shipping {
+.holiday-shipping-banner {
+    /* The desktop hero background extends 30px above its normal position. */
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #88651f;
-    color: #fff;
+    gap: 10px;
+    padding: 11px 14px;
+    background: #f5ebdb;
+    color: #49382b;
+    font: 400 14px/1.5 'Montserrat', Arial, sans-serif;
+    text-align: center;
 }
-.holiday-shipping .site-header .shipping strong {
+.holiday-shipping-banner svg {
+    flex: none;
+    color: #866521;
+}
+.holiday-shipping-banner strong {
     font-weight: 600;
 }
-.holiday-shipping .holiday-shipping-note {
+.holiday-shipping-note {
     box-sizing: border-box;
     margin: 0 0 20px;
     padding: 14px 18px;
@@ -21,21 +29,20 @@ body.holiday-shipping {
     font: 400 14px/1.5 'Montserrat', Arial, sans-serif;
     text-align: left;
 }
-.holiday-shipping .holiday-shipping-note strong {
+.holiday-shipping-note strong {
     display: block;
     font-weight: 600;
     margin-bottom: 4px;
 }
-.holiday-shipping .delivery-page .holiday-shipping-note {
+.delivery-page .holiday-shipping-note {
     width: min(90%, 680px);
     margin: 22px auto;
     text-align: center;
     border: 0;
 }
-@media (max-width: 600px) {
-    body.holiday-shipping { --home-shipping-height: 52px; }
-    .holiday-shipping .site-header .shipping span { font-size: clamp(12px, 3.3vw, 14px); }
-    .holiday-shipping .site-header .shipping strong { display: block; }
-    .holiday-shipping .site-header .shipping img { display: none; }
-    .holiday-shipping .holiday-shipping-note { padding: 12px 14px; font-size: 13px; }
+@media (max-width: 740px) {
+    .holiday-shipping-banner { padding: 10px 8px; font-size: clamp(12px, 3.3vw, 14px); }
+    .holiday-shipping-banner strong { display: block; }
+    .holiday-shipping-banner svg { display: none; }
+    .holiday-shipping-note { padding: 12px 14px; font-size: 13px; }
 }

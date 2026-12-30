@@ -14,8 +14,8 @@ function theobroma_holiday_shipping_notice(): void {
     }
     ?>
     <aside class="holiday-shipping-note" aria-label="График работы фабрики">
-        <strong>Сборка и отгрузка — с&nbsp;11&nbsp;января</strong>
-        В праздники фабрика не работает. Заказы на сайте принимаем каждый день.
+        <strong>Новогодние каникулы на фабрике</strong>
+        Оформить заказ на сайте можно в любой день. С&nbsp;11&nbsp;января мы снова начнём собирать и отправлять заказы.
     </aside>
     <?php
 }
