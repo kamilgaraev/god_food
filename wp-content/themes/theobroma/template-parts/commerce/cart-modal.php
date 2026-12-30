@@ -5,6 +5,7 @@ if (!function_exists('WC') || !WC()->cart) {
     return;
 }
 
+require_once dirname(__DIR__, 2) . '/inc/holiday-shipping.php';
 $cart = WC()->cart->get_cart();
 ?>
 <div class="commerce-cart<?php echo $cart ? '' : ' commerce-cart--empty'; ?>" data-commerce-cart>
@@ -57,7 +58,9 @@ $cart = WC()->cart->get_cart();
 
         <details class="commerce-cart-notes">
             <summary>О доставке и обработке заказа</summary>
-            <p><strong>Обработка заказов</strong><br>Принятие и обработка заказов осуществляется с понедельника по пятницу с 9:00 до 18:00.</p>
+            <?php if (!theobroma_holiday_shipping_active()) : ?>
+                <p><strong>Обработка заказов</strong><br>Принятие и обработка заказов осуществляется с понедельника по пятницу с 9:00 до 18:00.</p>
+            <?php endif; ?>
             <p><strong>Важное о доставке</strong><br>Мы отправляем заказы из Москвы по всей территории России, а также в Республики Беларусь и Казахстан, службой курьерской доставки CDEK.<br>Сроки доставки устанавливаются согласно условиям транспортной компании, курьерской службы.<br>После оформления заказа мы пришлём вам трек номер для отслеживания отправления.</p>
             <a href="<?php echo esc_url(theobroma_page_url('Доставка и оплата')); ?>">Подробная информация о доставке и оплате</a>
         </details>
