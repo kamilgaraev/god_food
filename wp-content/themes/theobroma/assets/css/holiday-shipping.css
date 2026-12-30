@@ -1,0 +1,41 @@
+body.holiday-shipping {
+    --home-shipping-height: clamp(40px, 2.5vw, 51px);
+}
+.holiday-shipping .site-header .shipping {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #88651f;
+    color: #fff;
+}
+.holiday-shipping .site-header .shipping strong {
+    font-weight: 600;
+}
+.holiday-shipping .holiday-shipping-note {
+    box-sizing: border-box;
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    background: #f5ebdb;
+    border-left: 3px solid #b0903d;
+    color: #49382b;
+    font: 400 14px/1.5 'Montserrat', Arial, sans-serif;
+    text-align: left;
+}
+.holiday-shipping .holiday-shipping-note strong {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+.holiday-shipping .delivery-page .holiday-shipping-note {
+    width: min(90%, 680px);
+    margin: 22px auto;
+    text-align: center;
+    border: 0;
+}
+@media (max-width: 600px) {
+    body.holiday-shipping { --home-shipping-height: 52px; }
+    .holiday-shipping .site-header .shipping span { font-size: clamp(12px, 3.3vw, 14px); }
+    .holiday-shipping .site-header .shipping strong { display: block; }
+    .holiday-shipping .site-header .shipping img { display: none; }
+    .holiday-shipping .holiday-shipping-note { padding: 12px 14px; font-size: 13px; }
+}

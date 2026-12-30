@@ -1,3 +1,10 @@
+<?php
+require_once __DIR__ . '/inc/holiday-shipping.php';
+$holiday_shipping = theobroma_holiday_shipping_active();
+if ($holiday_shipping) {
+    wp_enqueue_style('theobroma-holiday-shipping', get_stylesheet_directory_uri() . '/assets/css/holiday-shipping.css', array(), (string) filemtime(__DIR__ . '/assets/css/holiday-shipping.css'));
+}
+?>
 <!doctype html>
 <html lang="ru-RU">
 <head>
@@ -5,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php wp_head(); ?>
 </head>
-<body <?php body_class(is_page('Корпоративные подарки') ? 'corporate-no-shipping' : ''); ?>>
+<body <?php body_class($holiday_shipping ? 'holiday-shipping' : (is_page('Корпоративные подарки') ? 'corporate-no-shipping' : '')); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#theobroma-main">Перейти к основному содержимому</a>
 <?php
@@ -15,10 +22,14 @@ $cart_url = function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/
 $cart_count = function_exists('WC') && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
 ?>
 <header class="site-header">
-    <?php if (!is_page('Корпоративные подарки')) : ?>
+    <?php if ($holiday_shipping || !is_page('Корпоративные подарки')) : ?>
     <a class="shipping" href="<?php echo esc_url(theobroma_page_url('Доставка и оплата')); ?>">
         <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/truck-original.webp'); ?>" width="18" height="18" decoding="async" alt="">
-        <span><?php echo esc_html(theobroma_content('shipping_text')); ?></span>
+        <?php if ($holiday_shipping) : ?>
+            <span>Заказы принимаем. <strong>Собираем и отгружаем с&nbsp;11&nbsp;января</strong></span>
+        <?php else : ?>
+            <span><?php echo esc_html(theobroma_content('shipping_text')); ?></span>
+        <?php endif; ?>
     </a>
     <?php endif; ?>
     <nav class="nav" aria-label="Основная навигация">
