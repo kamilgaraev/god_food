@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/inc/holiday-shipping.php';
 $holiday_shipping = theobroma_holiday_shipping_active();
+$show_holiday_banner = $holiday_shipping && !is_page('Доставка и оплата')
+    && !(function_exists('is_checkout') && is_checkout());
 if ($holiday_shipping) {
     wp_enqueue_style('theobroma-holiday-shipping', get_stylesheet_directory_uri() . '/assets/css/holiday-shipping.css', array(), (string) filemtime(__DIR__ . '/assets/css/holiday-shipping.css'));
 }
@@ -21,7 +23,7 @@ $account_url = function_exists('wc_get_page_permalink') ? wc_get_page_permalink(
 $cart_url = function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/');
 $cart_count = function_exists('WC') && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
 ?>
-<header class="site-header">
+<header class="site-header<?php echo $show_holiday_banner ? ' has-holiday-banner' : ''; ?>">
     <?php if (!is_page('Корпоративные подарки')) : ?>
     <a class="shipping" href="<?php echo esc_url(theobroma_page_url('Доставка и оплата')); ?>">
         <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/truck-original.webp'); ?>" width="18" height="18" decoding="async" alt="">
@@ -55,6 +57,15 @@ $cart_count = function_exists('WC') && WC()->cart ? WC()->cart->get_cart_content
         </div>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"><span></span><span></span><span></span></button>
     </nav>
+    <?php if ($show_holiday_banner) : ?>
+        <aside class="holiday-shipping-banner" aria-label="График работы фабрики">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="3"/>
+                <path d="M7 3v4m10-4v4M3 10h18m-13 5 2-1v4m3-3 2-1v4"/>
+            </svg>
+            <div>Заказать шоколад можно и в праздники. <strong>Сборку и отправку возобновим <time datetime="2027-01-11">11&nbsp;января</time>.</strong></div>
+        </aside>
+    <?php endif; ?>
 </header>
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <button class="mobile-menu-close" type="button" aria-label="Закрыть меню"></button>
@@ -78,13 +89,4 @@ $cart_count = function_exists('WC') && WC()->cart ? WC()->cart->get_cart_content
         </ul>
     </nav>
 </div>
-<?php if ($holiday_shipping && !is_page('Доставка и оплата') && !(function_exists('is_checkout') && is_checkout())) : ?>
-    <aside class="holiday-shipping-banner" aria-label="График работы фабрики">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="16" rx="3"/>
-            <path d="M7 3v4m10-4v4M3 10h18m-13 5 2-1v4m3-3 2-1v4"/>
-        </svg>
-        <div>Заказать шоколад можно и в праздники. <strong>Сборку и отправку возобновим 11&nbsp;января.</strong></div>
-    </aside>
-<?php endif; ?>
 <?php if (!is_front_page()) : ?><span class="skip-target" id="theobroma-main" tabindex="-1"></span><?php endif; ?>
